@@ -57,6 +57,7 @@
       "<h2>" + (h ? h.innerHTML : "") + "</h2>" +
       (p ? '<p class="tm-lead">' + p.innerHTML + "</p>" : "") +
       (tags ? '<div class="tags">' + tags.innerHTML + "</div>" : "") +
+      (card.dataset.shots ? '<p class="label">screenshots</p><div class="tm-pics cm-shots">' + card.dataset.shots.split(";").map(function (x) { var p = x.split("|"); return '<figure><a href="' + p[0] + '" target="_blank" rel="noopener"><img src="' + p[0] + '" alt="' + (p[1] || "") + '"></a><figcaption>' + (p[1] || "") + "</figcaption></figure>"; }).join("") + "</div>" : "") +
       (go ? '<div class="tm-where"><a href="' + go.getAttribute("href") + '">' + go.textContent + "</a></div>" : '<p class="cm-private">Private project: no public write-up or code yet.</p>');
     box.hidden = false;
     document.body.classList.add("tm-on");

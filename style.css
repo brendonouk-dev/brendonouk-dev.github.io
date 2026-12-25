@@ -334,3 +334,5 @@ section { margin-top: 72px; }
 .tm-pics { grid-template-columns: 1fr; gap: 16px; }
 .tm-pics img { aspect-ratio: auto; object-fit: contain; background: #0a0a0b; }
 .tech-modal .tm-panel { width: min(980px, 100%); }
+.card-modal .label, .card-modal .cm-shots { margin-left: 28px; margin-right: 28px; }
+.card-modal .cm-shots { margin-bottom: 20px; }
