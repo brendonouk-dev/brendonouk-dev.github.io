@@ -60,6 +60,7 @@
 <p>The desktop app checks an Ed25519 signature on every file it downloads before running it. If the server or the download path were compromised, a swapped file would fail the check.</p>
 
 <h2 id="server">Server</h2>
+<img class="figure" src="../assets/hardening.svg" alt="Diagram: Caddy in front of local-only services">
 <ul>
 <li>Each service listens only on <code>127.0.0.1</code> and runs as its own systemd unit, about 25 in all. Caddy is the only thing exposed, and handles TLS and routing.</li>
 <li>Secrets live in environment files outside the code. They are never committed, and backups exclude them by name and run a secret scan before any upload (<a href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/backup">the backup script</a>).</li>
@@ -72,7 +73,7 @@
 </article>
 </div>
 </main>
-<footer><div class="foot"><span>© 2026 Brendon Ouk</span><span>Long Beach, CA</span></div></footer>
+<footer><div class="foot"><span>© 2026 Brendon Ouk</span><span>Long Beach, CA · <a href="mailto:brendonouk@gmail.com">brendonouk@gmail.com</a></span></div></footer>
 <script src="../site.js"></script>
 </body>
 </html>

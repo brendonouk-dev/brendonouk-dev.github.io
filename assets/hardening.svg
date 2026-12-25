@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Consolas, Menlo, monospace">
+  <rect width="760" height="400" fill="#0a0a0b"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ecb9ff"/></marker></defs>
+  <g font-size="13" text-anchor="middle">
+    <rect x="30" y="40" width="150" height="70" fill="#0e0e10" stroke="#26262a"/><text x="105" y="70" fill="#e8e8ea">Browsers</text><text x="105" y="90" fill="#8a8a90" font-size="11">site, account, admin</text>
+    <rect x="30" y="150" width="150" height="70" fill="#0e0e10" stroke="#26262a"/><text x="105" y="180" fill="#e8e8ea">Desktop app</text><text x="105" y="200" fill="#8a8a90" font-size="11">checks Ed25519 sig</text>
+    <rect x="30" y="260" width="150" height="70" fill="#0e0e10" stroke="#26262a"/><text x="105" y="290" fill="#e8e8ea">Stripe</text><text x="105" y="310" fill="#8a8a90" font-size="11">signed webhooks</text>
+
+    <rect x="250" y="40" width="170" height="290" fill="#211a26" stroke="#ecb9ff"/>
+    <text x="335" y="72" fill="#f3dcff">Caddy</text><text x="335" y="90" fill="#8a8a90" font-size="11">the public web server</text>
+    <text x="335" y="130" fill="#e8e8ea" font-size="11">TLS</text><text x="335" y="156" fill="#e8e8ea" font-size="11">CSP default-src 'none'</text>
+    <text x="335" y="182" fill="#e8e8ea" font-size="11">script hashes per page</text><text x="335" y="208" fill="#e8e8ea" font-size="11">X-Frame-Options DENY</text>
+    <text x="335" y="234" fill="#e8e8ea" font-size="11">nosniff, no-referrer</text><text x="335" y="260" fill="#e8e8ea" font-size="11">routes by path</text>
+
+    <rect x="490" y="40" width="240" height="190" fill="#0e0e10" stroke="#26262a"/>
+    <text x="610" y="66" fill="#e8e8ea">127.0.0.1 only</text><text x="610" y="84" fill="#8a8a90" font-size="11">~25 systemd services</text>
+    <text x="610" y="116" fill="#e8e8ea" font-size="11">account server: scrypt, TOTP,</text><text x="610" y="134" fill="#e8e8ea" font-size="11">rate limits, Origin check</text>
+    <text x="610" y="160" fill="#e8e8ea" font-size="11">hashed session tokens</text><text x="610" y="186" fill="#e8e8ea" font-size="11">web map relays, docs server</text>
+    <text x="610" y="212" fill="#e8e8ea" font-size="11">each in its own unit</text>
+
+    <rect x="490" y="260" width="115" height="70" fill="#0e0e10" stroke="#26262a"/><text x="547" y="290" fill="#e8e8ea">SQLite</text><text x="547" y="310" fill="#8a8a90" font-size="11">never in git</text>
+    <rect x="615" y="260" width="115" height="70" fill="#0e0e10" stroke="#26262a"/><text x="672" y="290" fill="#e8e8ea">secrets</text><text x="672" y="310" fill="#8a8a90" font-size="11">env files only</text>
+  </g>
+  <g stroke="#ecb9ff" stroke-width="2" fill="none">
+    <path d="M180 75 H244" marker-end="url(#a)"/><path d="M180 185 H244" marker-end="url(#a)"/><path d="M180 295 H244" marker-end="url(#a)"/>
+    <path d="M420 135 H484" marker-end="url(#a)"/><path d="M547 230 V254" marker-end="url(#a)"/><path d="M672 230 V254" marker-end="url(#a)"/>
+  </g>
+  <text x="30" y="372" font-size="12" fill="#8a8a90">Every web request passes Caddy first; no service behind it listens on a public address.</text>
+</svg>

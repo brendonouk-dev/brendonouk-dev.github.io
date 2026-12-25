@@ -41,6 +41,7 @@
 </ol>
 
 <h2 id="changing-a-value-safely">Changing a value safely</h2>
+<img class="figure" src="../assets/integrity.svg" alt="Diagram: protected record, checksum and the four-step safe change">
 <pre><code>1. claim the batch counter with compare-and-swap (0 → 1)
       if another thread holds it, write nothing and try later
 2. write the new value
@@ -58,7 +59,7 @@
 </article>
 </div>
 </main>
-<footer><div class="foot"><span>© 2026 Brendon Ouk</span><span>Long Beach, CA</span></div></footer>
+<footer><div class="foot"><span>© 2026 Brendon Ouk</span><span>Long Beach, CA · <a href="mailto:brendonouk@gmail.com">brendonouk@gmail.com</a></span></div></footer>
 <script src="../site.js"></script>
 </body>
 </html>
