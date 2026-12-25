@@ -103,3 +103,5 @@ html { background: #0c0c0d; }
 /* the menu's accent bar along the top */
 body { border-top: 0 !important; }
 body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 5; background: linear-gradient(90deg, #c9cdd6, #ecb9ff); }
+/* the prompt sits above the footer's separator line */
+body > .prompt { flex: 0 0 auto; text-align: center; margin: 0 0 22px; }
