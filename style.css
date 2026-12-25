@@ -336,3 +336,9 @@ section { margin-top: 72px; }
 .tech-modal .tm-panel { width: min(980px, 100%); }
 .card-modal .label, .card-modal .cm-shots { margin-left: 28px; margin-right: 28px; }
 .card-modal .cm-shots { margin-bottom: 20px; }
+/* longer bio in paragraphs */
+.bio p { margin: 0 0 14px; color: #9a9aa2; }
+.bio p:first-child { color: #c4c4ca; }
+.bio b { color: #ececee; font-weight: 600; }
+.hero { align-items: start; }
+.hero > div:first-child { padding-top: 18px; }

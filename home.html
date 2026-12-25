@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brendon Ouk · security engineer, reverse engineer</title>
 <meta name="description" content="Self-taught security engineer and reverse engineer, and nursing student. Hypervisors, reverse engineering and secure web engineering.">
-<link rel="stylesheet" href="style.css?v=8f190fda">
+<link rel="stylesheet" href="style.css?v=b5b4ee5e">
 </head>
 <body>
 <div class="grid-bg"></div><div class="sweep"></div>
@@ -23,7 +23,11 @@
     <p class="roles">security engineer / reverse engineer / nursing student</p>
     <p class="where">Long Beach, CA · <span id="clock">PT</span></p>
   </div>
-  <p class="bio">Self-taught security engineer and reverse engineer in Long Beach, CA. I built a type-1 hypervisor on Intel VT-x that runs beneath Windows and reads a live machine's memory from outside the operating system. I reverse-engineer compiled software and its anti-tamper protection in IDA Pro with no source code, and I run my own hardened Linux servers with about 25 services. I am also a Certified Nursing Assistant in the Registered Nursing program at Long Beach City College.</p>
+  <div class="bio">
+    <p>Self-taught security engineer and reverse engineer in Long Beach, CA. My main project is a <b>type-1 hypervisor</b>: software that starts before Windows does, takes control of the CPU's virtualization hardware (Intel VT-x), and then runs all of Windows on top of it as a guest. From that layer, beneath the operating system, it can read any program's memory without putting a single line of code inside it.</p>
+    <p>Building it meant writing the parts an operating system normally keeps hidden: handlers for every event the CPU hands back to the hypervisor, my own walk of the processor's page tables to translate memory addresses, and start-up code that brings every CPU core under its control. A mistake at that level freezes the whole machine with no error message, so every build is tested in virtual machines first, and I audit it against the ways anti-tamper software tries to detect a hypervisor. On top of it sit a sandboxed scripting engine and a tool server that lets AI assistants use it.</p>
+    <p>I also reverse-engineer compiled software in IDA Pro with no source code, and run my own hardened Linux servers with about 25 services. Outside of code, I am a Certified Nursing Assistant in the Registered Nursing program at Long Beach City College.</p>
+  </div>
 </div>
 
 <section>
