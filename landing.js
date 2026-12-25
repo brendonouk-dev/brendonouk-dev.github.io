@@ -190,10 +190,14 @@
     if (e.key === " ") e.preventDefault();
     enter();
   });
+  var downX = 0, downY = 0;
+  document.addEventListener("pointerdown", function (e) { downX = e.clientX; downY = e.clientY; });
   document.addEventListener("click", function (e) {
     if (e.button && e.button !== 0) return;
     if (e.target.closest && e.target.closest("a, .nav")) return;
-    if (window.getSelection && String(window.getSelection()).length) return;
+    var dragged = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 8;
+    if (dragged) return;
+    if (window.getSelection) window.getSelection().removeAllRanges();
     enter();
   });
   window.addEventListener("pageshow", function (e) {
