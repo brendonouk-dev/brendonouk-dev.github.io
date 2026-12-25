@@ -1,0 +1,32 @@
+:root { --bg: #101011; --panel: #161618; --line: #2b2b2f; --text: #e8e8ea; --dim: #9a9aa2; --accent: #7cc4ff; }
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); }
+body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+.article { max-width: 760px; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 6px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin: 4px 0; }
+code { font: 0.9em ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 16px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--dim); font-weight: 600; font-size: 0.9rem; }
+.meta, .tag { color: var(--dim); font-size: 0.92rem; }
+.lead { font-size: 1.12rem; color: #cfcfd4; }
+.back { margin-bottom: 28px; font-size: 0.95rem; }
+.figure { display: block; width: 100%; height: auto; margin: 24px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.links a { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 0.92rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; }
+.card p { color: #c9c9ce; font-size: 0.95rem; flex: 1; }
+.card .tag { margin: 0 0 10px; font-size: 0.85rem; }
+.card .more { font-size: 0.92rem; }
+.skills td:first-child { color: var(--dim); white-space: nowrap; width: 1%; padding-right: 20px; }
+footer { color: var(--dim); font-size: 0.9rem; border-top: 1px solid var(--line); margin-top: 56px; padding-top: 18px; }

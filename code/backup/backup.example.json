@@ -1,0 +1,8 @@
+{
+  "owner": "your-github-user",
+  "repos": {
+    "notes":    ["C:\\Projects\\research", "C:\\Projects\\writeups"],
+    "web-site": ["C:\\Projects\\site"],
+    "server":   ["C:\\Projects\\server-config"]
+  }
+}

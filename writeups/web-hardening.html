@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardening a one-person production platform · Brendon Ouk</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="article">
+<p class="back"><a href="../index.html">← Brendon Ouk</a></p>
+<h1>Hardening a one-person production platform</h1>
+<p class="meta">Python · Node.js · Linux · Caddy · 2026</p>
+
+<p class="lead">I run a live platform on my own Linux server, alone: a customer website, an account and licensing server, payments, an admin dashboard and a Windows desktop app. These are the security controls I built into it, and why.</p>
+
+<h2>Accounts</h2>
+<table>
+<tr><th>Control</th><th>How</th></tr>
+<tr><td>Password storage</td><td>scrypt with a random salt per password, never plain hashes</td></tr>
+<tr><td>Two-factor login</td><td>TOTP codes (RFC 6238), enrolled with a QR code</td></tr>
+<tr><td>Brute-force protection</td><td>Failed logins limited per account and per IP address</td></tr>
+<tr><td>Common passwords</td><td>New passwords checked against a list of known-leaked passwords</td></tr>
+<tr><td>Admin dashboard</td><td>A separate scrypt-hashed PIN plus two-factor codes, with its own limit on wrong codes</td></tr>
+</table>
+
+<h2>Sessions and pages</h2>
+<ul>
+<li><b>Sessions</b> are random tokens, stored on the server only as hashes, so a leaked database holds no usable session. They are sent in <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code> cookies.</li>
+<li><b>Cross-site requests:</b> any request that changes data must carry a same-site <code>Origin</code> header.</li>
+<li><b>Content Security Policy</b> starts from <code>default-src 'none'</code>. Inline scripts are allowed only by their hash, which the deploy step writes into each page.</li>
+<li><b>Other headers:</b> <code>X-Frame-Options: DENY</code>, <code>nosniff</code> and <code>no-referrer</code>.</li>
+</ul>
+
+<h2>Payments</h2>
+<ul>
+<li>Payment webhooks are accepted only with a valid provider signature, so a forged "payment succeeded" message is rejected.</li>
+<li>Card details never reach my server: Stripe's hosted checkout handles them.</li>
+<li>Checkouts and sign-ups are rate-limited per network, to stop card-testing and account-farming bots.</li>
+</ul>
+
+<h2>Software delivery</h2>
+<p>The desktop app checks an Ed25519 signature on every file it downloads before running it. If the server or the download path were compromised, a swapped file would fail the check.</p>
+
+<h2>Server</h2>
+<ul>
+<li>Each service listens only on <code>127.0.0.1</code> and runs as its own systemd unit, about 25 in all. Caddy is the only thing exposed, and handles TLS and routing.</li>
+<li>Secrets live in environment files outside the code. They are never committed, and backups exclude them by name and run a secret scan before any upload (<a href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/backup">the backup script</a>).</li>
+<li>User databases and keys are kept out of every repository. The server's configuration is backed up as text, without them.</li>
+</ul>
+
+<h2>What I'd add next</h2>
+<p>Central logging with alerts on failed-login spikes, automatic dependency and OS patch reports, and an outside penetration test.</p>
+</main>
+</body>
+</html>

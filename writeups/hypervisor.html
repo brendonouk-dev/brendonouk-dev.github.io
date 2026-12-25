@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A type-1 hypervisor for live memory analysis · Brendon Ouk</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="article">
+<p class="back"><a href="../index.html">← Brendon Ouk</a></p>
+<h1>A type-1 hypervisor for live memory analysis</h1>
+<p class="meta">Rust · C++ · Python · AngelScript · Intel VT-x · 2026</p>
+
+<p class="lead">I built a hypervisor that runs underneath Windows, so I can read and analyse a live machine's memory from a layer the operating system cannot see or control. On top of it sits a sandboxed script engine and a tool server that AI assistants can drive.</p>
+
+<img class="figure" src="../assets/hypervisor.svg" alt="Layers: hardware with Intel VT-x, the hypervisor below Windows, Windows and the target program above, and the analysis tools reading memory through the hypervisor.">
+
+<h2>Why below the operating system</h2>
+<p>A tool that runs inside Windows can be seen, and blocked, by anything else running there, including kernel drivers. A hypervisor uses the CPU's virtualization support (Intel VT-x) to run beneath the OS. Windows keeps running as a guest, and the hypervisor can read guest memory without placing any code inside the program being studied.</p>
+
+<h2>How it is built</h2>
+<ul>
+<li><b>Boot-time start.</b> It loads during boot, before Windows, and hands control to Windows as a guest.</li>
+<li><b>Exit handling.</b> The CPU hands control to the hypervisor on chosen events (VM exits). Each kind of exit has its own handler, written in Rust.</li>
+<li><b>Address translation.</b> To read a program's memory it walks that process's page tables itself, so a read does not depend on the OS's help.</li>
+<li><b>Multi-core.</b> Every CPU core is brought up under the hypervisor, including the cores Windows starts later.</li>
+</ul>
+
+<h2>Sandboxed scripts</h2>
+<p>Analysis logic runs as AngelScript scripts in a host process, not in the hypervisor. A script can only do what the host's API allows: read memory, scan for patterns, draw an overlay, and write through guarded calls. Each write is logged and can be undone.</p>
+
+<h2>A tool server for AI assistants</h2>
+<p>I wrote an MCP (Model Context Protocol) server that exposes the platform's tools: memory reads, pattern and pointer scans, disassembly, and module and thread listings. An assistant can investigate a program step by step, and every call goes through the same permission checks as a script. I also documented every API function, served from <a href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/docs-server">a key-protected docs server</a>.</p>
+
+<h2>Testing and auditing it</h2>
+<ul>
+<li><b>Known-good builds.</b> Every change is tested in virtual machines first, and builds that pass are kept so there is always one to roll back to.</li>
+<li><b>Kernel test driver.</b> A custom Windows driver checks that the hypervisor behaves correctly before each use.</li>
+<li><b>Detection audit.</b> Anti-tamper software looks for signs of virtualization, such as timing differences, CPU feature flags and unexpected behaviour on certain instructions. I listed those methods, tested my build against each, and wrote dated audit, detection and portability reviews of the results.</li>
+<li><b>Written rules.</b> Design documents set numbered rules with testable requirements, so each rule has a check.</li>
+</ul>
+
+<h2>What I took from it</h2>
+<p>The same techniques defenders use for memory forensics and malware analysis, such as reading memory from outside the OS and checking a system for signs of tampering, are the ones attackers try to hide from. Building both sides taught me how each one works and where each one fails.</p>
+</main>
+</body>
+</html>

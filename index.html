@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brendon Ouk · Security engineering and reverse engineering</title>
+<meta name="description" content="Self-taught security engineer and reverse engineer, and nursing student. Hypervisors, reverse engineering and secure web engineering.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>Brendon Ouk</h1>
+<p class="lead">Self-taught security engineer and reverse engineer, and a Certified Nursing Assistant studying to be a Registered Nurse. I build low-level tools that work below the operating system, take apart software without its source code, and run a hardened production platform on my own.</p>
+<div class="links">
+<a href="https://github.com/brendonouk-dev">GitHub</a>
+<a href="#writeups">Write-ups</a>
+<a href="#code">Code</a>
+</div>
+</header>
+
+<h2 id="projects">Projects</h2>
+<div class="grid">
+<div class="card">
+<h3>Type-1 hypervisor</h3>
+<p class="tag">Rust · C++ · Intel VT-x</p>
+<p>Runs underneath Windows and reads a live machine's memory from a layer the OS can't see, with a sandboxed script engine and an AI tool server on top.</p>
+<a class="more" href="writeups/hypervisor.html">Read the write-up →</a>
+</div>
+<div class="card">
+<h3>Integrity-check reverse engineering</h3>
+<p class="tag">IDA Pro · x64 assembly</p>
+<p>Worked out a commercial application's XOR checksum and tamper flag with no source code, then changed protected values without tripping either.</p>
+<a class="more" href="writeups/integrity-checks.html">Read the write-up →</a>
+</div>
+<div class="card">
+<h3>Hardened production platform</h3>
+<p class="tag">Python · Linux · Caddy</p>
+<p>Accounts, payments, an admin dashboard and a desktop app that I run alone: scrypt passwords, TOTP, rate limits, signed webhooks and signed downloads.</p>
+<a class="more" href="writeups/web-hardening.html">Read the write-up →</a>
+</div>
+<div class="card">
+<h3>Key-protected docs and MCP server</h3>
+<p class="tag">Node.js · no dependencies</p>
+<p>A docs site and AI tool server with constant-time key checks, signed cookies, a strict CSP, path-traversal and injection tests: 35 checks in all.</p>
+<a class="more" href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/docs-server">See the code →</a>
+</div>
+<div class="card">
+<h3>Secure backup pipeline</h3>
+<p class="tag">PowerShell · Git</p>
+<p>Backs projects up to private repositories and refuses to push any repo where a token or private key turns up in the scan.</p>
+<a class="more" href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/backup">See the code →</a>
+</div>
+<div class="card">
+<h3>PCIe memory acquisition tool</h3>
+<p class="tag">C++ · Direct3D 11 · MemProcFS</p>
+<p>Reads a second computer's live memory through PCIe hardware, the method used in memory forensics, with real-time 3D visibility checks on the GPU.</p>
+</div>
+</div>
+
+<h2 id="writeups">Write-ups</h2>
+<ul>
+<li><a href="writeups/hypervisor.html">A type-1 hypervisor for live memory analysis</a>: why below the OS, how it is built, and how I audited it against detection methods.</li>
+<li><a href="writeups/integrity-checks.html">Reverse-engineering an integrity check</a>: finding a checksum and a tamper flag, and what defenders can learn from it.</li>
+<li><a href="writeups/web-hardening.html">Hardening a one-person production platform</a>: the controls on accounts, sessions, payments, delivery and the server.</li>
+</ul>
+
+<h2 id="code">Code</h2>
+<ul>
+<li><a href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/docs-server">docs-server</a>: Node.js docs and MCP server with its security tests.</li>
+<li><a href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/backup">backup</a>: PowerShell backup to GitHub with a secret scan.</li>
+</ul>
+
+<h2>Skills</h2>
+<table class="skills">
+<tr><td>Security</td><td>Reverse engineering (IDA Pro, Ghidra), Windows internals and kernel drivers, hypervisors (Intel VT-x), live memory analysis, anti-tamper analysis, secure authentication (scrypt, TOTP, HMAC, Ed25519), web security (CSP, cookie flags, webhook signatures), secret scanning, Linux hardening</td></tr>
+<tr><td>Languages</td><td>C++, Rust, Python, C#, JavaScript, AngelScript, x64 assembly, HLSL, PowerShell, HTML/CSS</td></tr>
+<tr><td>Platforms</td><td>Linux (Ubuntu, systemd, SSH), Caddy, SQLite, WebSockets, Git, Visual Studio</td></tr>
+<tr><td>Healthcare</td><td>Certified Nursing Assistant (California), HIPAA, infection control, care documentation, CPR</td></tr>
+</table>
+
+<footer>Brendon Ouk · Long Beach, CA · <a href="https://github.com/brendonouk-dev">github.com/brendonouk-dev</a></footer>
+</main>
+</body>
+</html>
