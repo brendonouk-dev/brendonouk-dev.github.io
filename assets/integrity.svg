@@ -3,28 +3,28 @@
   <text x="40" y="44" font-size="12" fill="#8a8a90" letter-spacing="2">PROTECTED RECORD IN MEMORY</text>
   <g font-size="12" text-anchor="middle">
     <rect x="40" y="58" width="118" height="46" fill="#0e0e10" stroke="#26262a"/><text x="99" y="86" fill="#e8e8ea">field A</text>
-    <rect x="158" y="58" width="118" height="46" fill="#211a26" stroke="#ecb9ff"/><text x="217" y="86" fill="#f3dcff">field B (edit)</text>
+    <rect x="158" y="58" width="118" height="46" fill="#1d1d20" stroke="#c9cdd6"/><text x="217" y="86" fill="#dcdcdf">field B (edit)</text>
     <rect x="276" y="58" width="118" height="46" fill="#0e0e10" stroke="#26262a"/><text x="335" y="86" fill="#e8e8ea">field C</text>
     <rect x="394" y="58" width="118" height="46" fill="#0e0e10" stroke="#26262a"/><text x="453" y="86" fill="#e8e8ea">...</text>
-    <rect x="512" y="58" width="208" height="46" fill="#211a26" stroke="#ecb9ff"/><text x="616" y="80" fill="#f3dcff">checksum</text><text x="616" y="96" fill="#8a8a90" font-size="11">A ^ B ^ C ^ ...</text>
+    <rect x="512" y="58" width="208" height="46" fill="#1d1d20" stroke="#c9cdd6"/><text x="616" y="80" fill="#dcdcdf">checksum</text><text x="616" y="96" fill="#8a8a90" font-size="11">A ^ B ^ C ^ ...</text>
   </g>
   <g font-size="12">
     <rect x="40" y="122" width="330" height="40" fill="#0e0e10" stroke="#26262a"/><text x="56" y="147" fill="#e8e8ea">batch counter</text><text x="354" y="147" fill="#8a8a90" text-anchor="end">0 = idle, set = update running</text>
     <rect x="390" y="122" width="330" height="40" fill="#0e0e10" stroke="#26262a"/><text x="406" y="147" fill="#e8e8ea">tamper flag</text><text x="704" y="147" fill="#8a8a90" text-anchor="end">set once, never cleared</text>
   </g>
   <text x="40" y="200" font-size="12" fill="#8a8a90" letter-spacing="2">A SAFE CHANGE, IN ORDER</text>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ecb9ff"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9cdd6"/></marker></defs>
   <g font-size="12" text-anchor="middle">
     <rect x="40" y="214" width="150" height="96" fill="#0e0e10" stroke="#26262a"/>
-    <text x="115" y="240" fill="#ecb9ff" font-size="20">1</text><text x="115" y="264" fill="#e8e8ea">claim counter</text><text x="115" y="282" fill="#8a8a90" font-size="11">compare-and-swap</text><text x="115" y="297" fill="#8a8a90" font-size="11">0 → 1</text>
+    <text x="115" y="240" fill="#c9cdd6" font-size="20">1</text><text x="115" y="264" fill="#e8e8ea">claim counter</text><text x="115" y="282" fill="#8a8a90" font-size="11">compare-and-swap</text><text x="115" y="297" fill="#8a8a90" font-size="11">0 → 1</text>
     <rect x="216" y="214" width="150" height="96" fill="#0e0e10" stroke="#26262a"/>
-    <text x="291" y="240" fill="#ecb9ff" font-size="20">2</text><text x="291" y="264" fill="#e8e8ea">write field B</text><text x="291" y="282" fill="#8a8a90" font-size="11">the new value</text>
+    <text x="291" y="240" fill="#c9cdd6" font-size="20">2</text><text x="291" y="264" fill="#e8e8ea">write field B</text><text x="291" y="282" fill="#8a8a90" font-size="11">the new value</text>
     <rect x="392" y="214" width="150" height="96" fill="#0e0e10" stroke="#26262a"/>
-    <text x="467" y="240" fill="#ecb9ff" font-size="20">3</text><text x="467" y="264" fill="#e8e8ea">fix checksum</text><text x="467" y="282" fill="#8a8a90" font-size="11">XOR the fields</text><text x="467" y="297" fill="#8a8a90" font-size="11">again</text>
+    <text x="467" y="240" fill="#c9cdd6" font-size="20">3</text><text x="467" y="264" fill="#e8e8ea">fix checksum</text><text x="467" y="282" fill="#8a8a90" font-size="11">XOR the fields</text><text x="467" y="297" fill="#8a8a90" font-size="11">again</text>
     <rect x="568" y="214" width="152" height="96" fill="#0e0e10" stroke="#26262a"/>
-    <text x="644" y="240" fill="#ecb9ff" font-size="20">4</text><text x="644" y="264" fill="#e8e8ea">release</text><text x="644" y="282" fill="#8a8a90" font-size="11">the way the app</text><text x="644" y="297" fill="#8a8a90" font-size="11">itself does</text>
+    <text x="644" y="240" fill="#c9cdd6" font-size="20">4</text><text x="644" y="264" fill="#e8e8ea">release</text><text x="644" y="282" fill="#8a8a90" font-size="11">the way the app</text><text x="644" y="297" fill="#8a8a90" font-size="11">itself does</text>
   </g>
-  <g stroke="#ecb9ff" stroke-width="2" fill="none">
+  <g stroke="#c9cdd6" stroke-width="2" fill="none">
     <path d="M190 262 H210" marker-end="url(#a)"/><path d="M366 262 H386" marker-end="url(#a)"/><path d="M542 262 H562" marker-end="url(#a)"/>
   </g>
   <text x="40" y="346" font-size="12" fill="#8a8a90">Counter already held by the app? Write nothing and try again later.</text>
