@@ -370,3 +370,11 @@ section > .head-row .label { margin: 0; }
 .btn-all { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid #2c2c30; border-radius: 999px; background: #121214; color: #dcdcdf; font: 700 12px Tahoma, Verdana, sans-serif; letter-spacing: .08em; text-transform: uppercase; position: relative; z-index: 1; transition: border-color .15s, color .15s, background .15s; }
 .btn-all:hover { border-color: #c9cdd6; color: #ffffff; background: #1a1a1d; text-decoration: none; }
 .btn-all:focus-visible { outline: 2px solid #c9cdd6; outline-offset: 2px; }
+/* scrollbars that match the site: thin, dark track, grey thumb */
+html, .tm-panel, .prose pre, .toc { scrollbar-width: thin; scrollbar-color: #3a3a3e transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2c2c30; border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #4a4a50; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+.tm-panel::-webkit-scrollbar-track { margin: 12px 0; }
