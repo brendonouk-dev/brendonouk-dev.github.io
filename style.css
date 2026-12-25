@@ -187,3 +187,12 @@ body { background-image: none; }
 .tile.hot .ico { background: rgba(236,185,255,.12); border-color: rgba(236,185,255,.3); }
 .avatar { color: #050505; }
 .label, .count { color: #ecb9ff; }
+/* wider page and a sparse, faint dot grid */
+.top-in, .ticker-in, main, .foot { max-width: 1440px; }
+.top-in, .ticker-in, .foot { padding-left: 40px; padding-right: 40px; }
+main { padding-left: 40px; padding-right: 40px; }
+.hero { grid-template-columns: 1fr 1.05fr; gap: 80px; }
+.stack { gap: 14px; }
+.grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.grid-bg { background: radial-gradient(circle, rgba(255,255,255,.055) 1px, transparent 1.4px) 0 0 / 28px 28px; }
+.post { grid-template-columns: 240px minmax(0, 780px); }
