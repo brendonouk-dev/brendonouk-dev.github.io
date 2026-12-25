@@ -342,3 +342,9 @@ section { margin-top: 72px; }
 .bio b { color: #ececee; font-weight: 600; }
 .hero { align-items: start; }
 .hero > div:first-child { padding-top: 18px; }
+/* wider page, and a way back to the landing page */
+.top-in, .ticker-in, main, .foot { max-width: 1680px; }
+.top-in, .ticker-in, .foot, main { padding-left: 56px; padding-right: 56px; }
+.back-home { font: 700 11.5px Tahoma, Verdana, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8c8c92; border: 1px solid #222226; border-radius: 999px; padding: 6px 13px; transition: color .15s, border-color .15s; }
+.back-home:hover { color: #ececee; border-color: #3a3a3e; text-decoration: none; }
+@media (max-width: 900px) { .top-in, .ticker-in, .foot, main { padding-left: 22px; padding-right: 22px; } .back-home { padding: 5px 10px; } }
