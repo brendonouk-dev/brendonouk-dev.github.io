@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
 
 :root {
   --bg: #050505; --panel: #0a0a0b; --panel2: #0e0e10; --line: #19191c; --line2: #26262a;
@@ -204,3 +204,31 @@ main { padding-left: 40px; padding-right: 40px; }
 .shots figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .shots img { display: block; width: 100%; aspect-ratio: 760 / 400; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
 .shots figcaption { padding: 12px 16px; font-size: 13px; color: var(--soft); }
+/* in-game menu look: its window, group and text colours, Tahoma like the menu's font */
+:root {
+  --bg: #141416; --panel: #19191b; --panel2: #101011; --line: #28282b; --line2: #3a3a3e;
+  --text: #dcdcdf; --soft: #b4b4ba; --dim: #8c8c92; --accent: #ecb9ff;
+  --sans: Tahoma, Verdana, "Segoe UI", sans-serif; --head: Tahoma, Verdana, "Segoe UI", sans-serif;
+}
+html, body { background-color: #141416; }
+body { font-size: 14px; }
+.top { background: rgba(20,20,22,.94); border-top: 2px solid #ecb9ff; border-bottom-color: #3a3a3e; }
+.ticker { background: #101011; border-bottom-color: #28282b; }
+.grid-bg { background: radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1.4px) 0 0 / 28px 28px; }
+.tile, .card, .status, .lnk, .prow, .shots figure, .prose pre, .prose .figure, .chips button, .tags span, .tile .cat, .tile .ico { border-radius: 3px; }
+.card .thumb { border-radius: 3px 3px 0 0; }
+.card, .tile, .status, .lnk, .prow, .shots figure { box-shadow: 0 1px 0 #0a0a0b, inset 0 1px 0 rgba(255,255,255,.03); }
+.label, .count, .nav a, .tile .cat, .card .go, .chips button, .k, .status small, .crumb, .meta { font-family: Tahoma, Verdana, sans-serif; letter-spacing: .08em; }
+.label { font-weight: 700; }
+.hero h1, h1.big, .post h1 { font-family: Tahoma, Verdana, sans-serif; font-weight: 700; letter-spacing: -.02em; }
+.card h3, .tile h3, .prose h2, .prow b, .status b, .brand { font-family: Tahoma, Verdana, sans-serif; font-weight: 700; letter-spacing: 0; }
+.tags span { font-family: Tahoma, Verdana, sans-serif; background: #101011; border-color: #28282b; }
+.tile .ico { background: #101011; border-color: #28282b; }
+.tile.hot { background: linear-gradient(180deg, #221c27, #19191b); border-color: rgba(236,185,255,.5); }
+.status > div:first-child { background: linear-gradient(120deg, rgba(236,185,255,.10), transparent 70%); }
+.status > div { border-left-color: #28282b; }
+.prose code { background: #101011; border-color: #28282b; }
+.chips button { background: #19191b; }
+.chips button.on { background: #221c27; }
+.nav a.on { border-bottom-color: #ecb9ff; }
+footer { background: #101011; border-top-color: #28282b; }

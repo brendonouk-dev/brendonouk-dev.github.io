@@ -62,3 +62,17 @@ a { color: inherit; text-decoration: none; }
   .tile b { font-size: 16px; }
   .hero { gap: 40px; }
 }
+/* in-game menu look */
+:root { --bg: #141416; --line: #28282b; --dim: #8c8c92; }
+html, body { background: #141416; }
+body { border-top: 2px solid #ecb9ff; }
+.nav { background: #141416; border-bottom-color: #3a3a3e; }
+.links a, .nav .side, .login { font-family: Tahoma, Verdana, sans-serif; letter-spacing: .1em; }
+.login { border-color: #3a3a3e; background: #19191b; }
+.login:hover { background: #ecb9ff; border-color: #ecb9ff; color: #141416; }
+.tile { background: #19191b; border-color: #28282b; border-radius: 3px; box-shadow: inset 0 1px 0 rgba(255,255,255,.03); }
+.tile span { font-family: Tahoma, Verdana, sans-serif; }
+.sub { font-family: Tahoma, Verdana, sans-serif; color: #8c8c92; }
+.foot { background: #101011; border-top: 1px solid #28282b; }
+.term { color: #8c8c92; }
+.grid-bg { background: radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1.4px) 0 0 / 28px 28px; }

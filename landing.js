@@ -180,7 +180,7 @@
     if (reduce) { location.href = MAIN; return; }
     overlay = document.createElement("div");
     overlay.setAttribute("aria-hidden", "true");
-    overlay.style.cssText = "position:fixed;inset:0;z-index:100;background:#050505;opacity:0;pointer-events:none;transition:opacity 350ms ease-in;";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:100;background:#141416;opacity:0;pointer-events:none;transition:opacity 350ms ease-in;";
     document.body.appendChild(overlay);
     setTimeout(function () { overlay.style.opacity = "1"; }, 16);
     setTimeout(function () { location.href = MAIN; }, 400);
