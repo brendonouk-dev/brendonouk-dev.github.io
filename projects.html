@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Brendon Ouk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html">brendon<i>_</i></a><span class="brand-sub">security · reverse engineering</span>
+  <nav class="nav"><a href="index.html">Home</a><a class="on" href="projects.html">Projects</a><a href="writeups.html">Writeups</a><a href="https://github.com/brendonouk-dev">GitHub</a></nav>
+</div></header>
+<div class="ticker"><div class="ticker-in"><b>▸</b> now: RN program at Long Beach City College · hypervisor and memory-analysis research</div></div>
+
+<main>
+<p class="label">projects</p>
+<div class="head-row">
+  <div><h1 class="big">Things I've built<i>.</i></h1>
+  <p class="intro">Security tools, reverse engineering and the systems I run. Everything here I designed and built on my own.</p></div>
+  <span class="count" id="shown">10 projects</span>
+</div>
+
+<div class="chips">
+  <button class="on" data-tag="all">all</button>
+  <button data-tag="security">security</button>
+  <button data-tag="re">reverse eng</button>
+  <button data-tag="rust">rust</button>
+  <button data-tag="cpp">c++</button>
+  <button data-tag="python">python</button>
+  <button data-tag="node">node.js</button>
+  <button data-tag="linux">linux</button>
+  <button data-tag="web">web</button>
+  <button data-tag="mcp">mcp</button>
+</div>
+
+<div class="grid">
+  <div class="card" data-tags="security re rust cpp mcp"><span class="no">01 / 2026 / <em>writeup</em></span><h3>Type-1 hypervisor</h3><p>Runs underneath Windows on Intel VT-x and reads a live machine's memory without code inside the target. Sandboxed AngelScript host and an MCP tool server on top.</p><div class="tags"><span>rust</span><span>c++</span><span>intel vt-x</span><span>angelscript</span><span>mcp</span></div><a class="go" href="writeups/hypervisor.html">case study →</a></div>
+  <div class="card" data-tags="security re"><span class="no">02 / 2026 / <em>writeup</em></span><h3>Integrity-check RE</h3><p>Found a commercial application's XOR checksum, tamper flag and batch counter with no source code, then changed protected values safely.</p><div class="tags"><span>ida pro</span><span>x64 asm</span><span>re</span></div><a class="go" href="writeups/integrity-checks.html">case study →</a></div>
+  <div class="card" data-tags="security python linux web"><span class="no">03 / 2026 / <em>writeup</em></span><h3>Hardened platform</h3><p>Website, account and licensing server, payments, admin dashboard and a desktop app, run alone: scrypt, TOTP, rate limits, signed webhooks and downloads.</p><div class="tags"><span>python</span><span>sqlite</span><span>linux</span><span>caddy</span><span>ed25519</span></div><a class="go" href="writeups/web-hardening.html">case study →</a></div>
+  <div class="card" data-tags="security node web mcp"><span class="no">04 / 2026 / <em>code</em></span><h3>Docs and MCP server</h3><p>Key-protected docs site and AI tool server with no dependencies: constant-time key checks, signed cookies, strict CSP and 35 security tests.</p><div class="tags"><span>node.js</span><span>mcp</span><span>hmac</span><span>csp</span></div><a class="go" href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/docs-server">view code →</a></div>
+  <div class="card" data-tags="security"><span class="no">05 / 2026 / <em>code</em></span><h3>Secure backup pipeline</h3><p>Backs projects up to private GitHub repos and refuses to push any repo where a token or private key turns up in the scan.</p><div class="tags"><span>powershell</span><span>git</span><span>secret scanning</span></div><a class="go" href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/backup">view code →</a></div>
+  <div class="card" data-tags="re cpp security"><span class="no">06 / 2026</span><h3>PCIe memory acquisition</h3><p>Reads a second computer's live memory through PCIe hardware, the method memory forensics uses, with real-time 3D visibility checks on the GPU.</p><div class="tags"><span>c++</span><span>direct3d 11</span><span>memprocfs</span><span>bvh</span></div><span class="go none">private</span></div>
+  <div class="card" data-tags="re cpp"><span class="no">07 / 2023–2026</span><h3>Commercial software RE</h3><p>Mapped how seven-plus large commercial titles on Unreal Engine and Unity store data in memory, with tools that find it by name so they survive updates.</p><div class="tags"><span>ida pro</span><span>ghidra</span><span>unreal engine</span><span>unity</span></div><span class="go none">private</span></div>
+  <div class="card" data-tags="cpp python node web"><span class="no">08 / 2026</span><h3>Real-time web map</h3><p>Live 2D and 3D map in the browser, with a WebSocket layer written by hand from RFC 6455 and every piece of the data path built myself.</p><div class="tags"><span>c++</span><span>python</span><span>websockets</span><span>node.js</span></div><span class="go none">private</span></div>
+  <div class="card" data-tags="python mcp"><span class="no">09 / 2026</span><h3>Knowledge vault</h3><p>A 188-document knowledge base with a 3,000-term index, Python checks for every cross-reference, and an MCP connection so AI assistants answer from it.</p><div class="tags"><span>python</span><span>markdown</span><span>mcp</span></div><span class="go none">private</span></div>
+  <div class="card" data-tags="python linux web"><span class="no">10 / 2026</span><h3>Market scanner</h3><p>Self-hosted service that collects market data on a schedule and charts it on a web dashboard.</p><div class="tags"><span>python</span><span>sqlite</span><span>svg</span><span>linux</span></div><span class="go none">private</span></div>
+</div>
+</main>
+<footer><div class="foot"><span>© 2026 Brendon Ouk</span><span>Long Beach, CA</span></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

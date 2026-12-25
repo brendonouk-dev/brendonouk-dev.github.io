@@ -1,6 +1,6 @@
 # Brendon Ouk: portfolio
 
-Source of my portfolio site, served with GitHub Pages at https://brendonouk-dev.github.io.
+Source of my portfolio site (plain HTML, CSS and a little JavaScript, no build step), served with GitHub Pages at https://brendonouk-dev.github.io.
 
 | Folder | What |
 |---|---|

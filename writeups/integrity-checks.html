@@ -7,17 +7,31 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<main class="article">
-<p class="back"><a href="../index.html">← Brendon Ouk</a></p>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html">brendon<i>_</i></a><span class="brand-sub">security · reverse engineering</span>
+  <nav class="nav"><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a class="on" href="../writeups.html">Writeups</a><a href="https://github.com/brendonouk-dev">GitHub</a></nav>
+</div></header>
+<main>
+<div class="post">
+<aside class="toc"><span class="k">contents</span>
+<a href="#the-first-attempt-failed-and-that-was-the-clue">The first attempt failed, and that was the clue</a>
+<a href="#finding-the-check">Finding the check</a>
+<a href="#changing-a-value-safely">Changing a value safely</a>
+<a href="#why-this-matters-for-defence">Why this matters for defence</a>
+</aside>
+<article>
+<p class="crumb"><a href="../index.html">~</a> / <a href="../writeups.html">writeups</a> / reverse-engineering an integrity check</p>
+<p class="label">writeup</p>
 <h1>Reverse-engineering an integrity check</h1>
-<p class="meta">IDA Pro · x64 assembly · live memory analysis</p>
-
+<div class="meta"><span>2026</span><span>/</span><span>2 min read</span></div>
+<div class="tags"><span>ida pro</span><span>x64 asm</span><span>reverse engineering</span></div>
+<div class="prose">
 <p class="lead">A commercial application protected some of its in-memory settings with a checksum and a tamper flag. With no source code, I worked out how the protection worked, then made changes that kept it valid, with no crashes or integrity failures in testing.</p>
 
-<h2>The first attempt failed, and that was the clue</h2>
+<h2 id="the-first-attempt-failed-and-that-was-the-clue">The first attempt failed, and that was the clue</h2>
 <p>Changing one setting directly made the application flag the change and shut the session down. So something was checking those values. The job was to find out what it checked, and when.</p>
 
-<h2>Finding the check</h2>
+<h2 id="finding-the-check">Finding the check</h2>
 <ol>
 <li><b>Watch what changes.</b> I compared the memory around the setting before and after the application updated it legitimately. One more field changed every time: a 32-bit value a fixed distance after the record.</li>
 <li><b>Read the code that writes it.</b> In IDA Pro I followed the code that writes that field. It XORs the protected fields together and stores the result, so the field is a checksum.</li>
@@ -25,7 +39,7 @@
 <li><b>Find the timing.</b> The application updates these records in batches. A counter marks when a batch is in progress, and checks are skipped while it is set.</li>
 </ol>
 
-<h2>Changing a value safely</h2>
+<h2 id="changing-a-value-safely">Changing a value safely</h2>
 <pre><code>1. claim the batch counter with compare-and-swap (0 → 1)
       if another thread holds it, write nothing and try later
 2. write the new value
@@ -33,12 +47,17 @@
 4. release the counter the way the application itself does</code></pre>
 <p>Because the value and its checksum change together inside one batch, the check never sees them out of step. I also found a case where the counter could be left held and wrote a recovery path for it: if it stays at that value for 5 seconds, the checksum is recomputed and the counter released.</p>
 
-<h2>Why this matters for defence</h2>
+<h2 id="why-this-matters-for-defence">Why this matters for defence</h2>
 <ul>
 <li>A plain XOR checksum stored next to the data shows that something was changed by accident. It does not stop a deliberate change, because anyone who can write the data can recompute the checksum. A keyed MAC, kept away from the data, would stop that.</li>
 <li>Skipping checks while a batch is in progress creates a window an attacker can use.</li>
 <li>The tamper flag that is never cleared was the strongest part: one mistake is caught for good. Protection should fail closed like that.</li>
 </ul>
+</div>
+</article>
+</div>
 </main>
+<footer><div class="foot"><span>© 2026 Brendon Ouk</span><span>Long Beach, CA</span></div></footer>
+<script src="../site.js"></script>
 </body>
 </html>
