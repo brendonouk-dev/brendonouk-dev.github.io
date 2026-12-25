@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Consolas, Menlo, monospace">
   <rect width="760" height="400" fill="#0a0a0b"/>
-  <g font-size="14" fill="#e8e8ea">
-    <rect x="40" y="36" width="420" height="64" fill="#0e0e10" stroke="#26262a"/>
+  <g font-size="14" fill="#f2f2f4">
+    <rect x="40" y="36" width="420" height="64" fill="#0e0e10" stroke="#36363c"/>
     <text x="250" y="64" text-anchor="middle" font-weight="600">Target program</text>
-    <text x="250" y="84" text-anchor="middle" fill="#8a8a90" font-size="12">no analysis code runs inside it</text>
+    <text x="250" y="84" text-anchor="middle" fill="#a6a6ae" font-size="12">no analysis code runs inside it</text>
 
-    <rect x="40" y="116" width="420" height="64" fill="#0e0e10" stroke="#26262a"/>
+    <rect x="40" y="116" width="420" height="64" fill="#0e0e10" stroke="#36363c"/>
     <text x="250" y="144" text-anchor="middle" font-weight="600">Windows (kernel and drivers)</text>
-    <text x="250" y="164" text-anchor="middle" fill="#8a8a90" font-size="12">runs as a guest, unchanged</text>
+    <text x="250" y="164" text-anchor="middle" fill="#a6a6ae" font-size="12">runs as a guest, unchanged</text>
 
     <rect x="40" y="196" width="420" height="72" fill="#1d1d20" stroke="#c9cdd6"/>
     <text x="250" y="224" text-anchor="middle" font-weight="600">Hypervisor (Rust)</text>
     <text x="250" y="244" text-anchor="middle" fill="#dcdcdf" font-size="12">VM-exit handlers · own page-table walk · every core</text>
 
-    <rect x="40" y="284" width="420" height="64" fill="#0e0e10" stroke="#26262a"/>
+    <rect x="40" y="284" width="420" height="64" fill="#0e0e10" stroke="#36363c"/>
     <text x="250" y="312" text-anchor="middle" font-weight="600">CPU with Intel VT-x</text>
-    <text x="250" y="332" text-anchor="middle" fill="#8a8a90" font-size="12">loaded at boot, before Windows</text>
+    <text x="250" y="332" text-anchor="middle" fill="#a6a6ae" font-size="12">loaded at boot, before Windows</text>
 
-    <rect x="520" y="76" width="200" height="64" fill="#0e0e10" stroke="#26262a"/>
+    <rect x="520" y="76" width="200" height="64" fill="#0e0e10" stroke="#36363c"/>
     <text x="620" y="104" text-anchor="middle" font-weight="600">AI assistant</text>
-    <text x="620" y="124" text-anchor="middle" fill="#8a8a90" font-size="12">via MCP tool server</text>
+    <text x="620" y="124" text-anchor="middle" fill="#a6a6ae" font-size="12">via MCP tool server</text>
 
-    <rect x="520" y="196" width="200" height="72" fill="#0e0e10" stroke="#26262a"/>
+    <rect x="520" y="196" width="200" height="72" fill="#0e0e10" stroke="#36363c"/>
     <text x="620" y="222" text-anchor="middle" font-weight="600">Script host</text>
-    <text x="620" y="242" text-anchor="middle" fill="#8a8a90" font-size="12">sandboxed AngelScript</text>
-    <text x="620" y="258" text-anchor="middle" fill="#8a8a90" font-size="12">logged, reversible writes</text>
+    <text x="620" y="242" text-anchor="middle" fill="#a6a6ae" font-size="12">sandboxed AngelScript</text>
+    <text x="620" y="258" text-anchor="middle" fill="#a6a6ae" font-size="12">logged, reversible writes</text>
   </g>
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9cdd6"/></marker></defs>
   <g stroke="#c9cdd6" stroke-width="2" fill="none">
@@ -34,5 +34,5 @@
   </g>
   <text x="160" y="190" font-size="12" fill="#c9cdd6">reads guest memory</text>
   <text x="472" y="222" font-size="12" fill="#c9cdd6">API</text>
-  <text x="40" y="380" font-size="12" fill="#8a8a90">Analysis tools reach memory only through the hypervisor's API, never by running code inside Windows.</text>
+  <text x="40" y="380" font-size="12" fill="#a6a6ae">Analysis tools reach memory only through the hypervisor's API, never by running code inside Windows.</text>
 </svg>

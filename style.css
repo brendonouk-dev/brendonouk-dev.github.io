@@ -330,3 +330,7 @@ section { margin-top: 72px; }
 .card-modal .k em { color: #c9cdd6; font-style: normal; }
 .card-modal .tags { margin: 14px 28px 20px; }
 .cm-private { color: #6f6f76; font-size: 13px; }
+/* pictures in panels at full width, so diagram text keeps its real size */
+.tm-pics { grid-template-columns: 1fr; gap: 16px; }
+.tm-pics img { aspect-ratio: auto; object-fit: contain; background: #0a0a0b; }
+.tech-modal .tm-panel { width: min(980px, 100%); }
