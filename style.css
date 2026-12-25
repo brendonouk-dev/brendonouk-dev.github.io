@@ -319,3 +319,14 @@ section { margin-top: 72px; }
 .label::before { color: #4a4a50; }
 .tm-panel { background: #121214; border-color: #2c2c30; border-radius: 12px; }
 .tm-head .ico { border-radius: 9px; }
+/* whole project cards open a larger panel */
+.card.clickable { cursor: pointer; }
+.card.clickable:focus-visible { outline: 2px solid #c9cdd6; outline-offset: 2px; }
+.card-modal .tm-panel { width: min(980px, 100%); padding: 0 0 28px; }
+.card-modal .tm-body > :not(.cm-pic) { margin-left: 28px; margin-right: 28px; }
+.cm-pic { display: block; border-bottom: 1px solid #1c1c1f; border-radius: 12px 12px 0 0; overflow: hidden; margin-bottom: 22px; }
+.cm-pic img { display: block; width: 100%; height: auto; }
+.card-modal h2 { margin: 6px 28px 10px; font: 700 26px/1.2 Inter, system-ui, sans-serif; letter-spacing: -.02em; }
+.card-modal .k em { color: #c9cdd6; font-style: normal; }
+.card-modal .tags { margin: 14px 28px 20px; }
+.cm-private { color: #6f6f76; font-size: 13px; }
