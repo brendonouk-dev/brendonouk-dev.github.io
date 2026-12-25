@@ -2,7 +2,7 @@
 
 :root {
   --bg: #050505; --panel: #0a0a0b; --panel2: #0e0e10; --line: #19191c; --line2: #26262a;
-  --text: #ececea; --soft: #b4b4ba; --dim: #8a8a90; --accent: #ff2e88; --accent2: #ff5aa2;
+  --text: #ececea; --soft: #b4b4ba; --dim: #8a8a90; --accent: #ecb9ff; --accent2: #f3d2ff;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --head: Inter, system-ui, sans-serif;
@@ -158,7 +158,7 @@ body { background-image: none; }
 .grid-bg { position: fixed; inset: 0; pointer-events: none; z-index: -1;
   background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%278%27 height=%278%27%3E%3Crect width=%271%27 height=%271%27 fill=%27%23121214%27/%3E%3C/svg%3E"); }
 .sweep { display: none; }
-::selection { background: rgba(255,46,136,.35); color: #fff; }
+::selection { background: rgba(236,185,255,.35); color: #fff; }
 .top { background: rgba(5,5,5,.86); }
 .brand { font: 800 18px/1 var(--sans); letter-spacing: -.02em; }
 .brand i { color: var(--accent); }
@@ -174,8 +174,16 @@ body { background-image: none; }
 .tile.hot .cat { color: #fff; border-color: rgba(255,255,255,.5); }
 .tile.hot .ico { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.3); color: #fff; }
 .tile:hover { transform: translateY(-2px); }
-.status > div:first-child { background: linear-gradient(120deg, rgba(255,46,136,.16), transparent 70%); }
+.status > div:first-child { background: linear-gradient(120deg, rgba(236,185,255,.16), transparent 70%); }
 .avatar { background: var(--accent); color: #fff; }
-.chips button.on { background: rgba(255,46,136,.1); }
-.meta .pill { border-color: rgba(255,46,136,.45); }
-.card:hover, .tile:hover, .lnk:hover, .prow:hover { border-color: rgba(255,46,136,.45); }
+.chips button.on { background: rgba(236,185,255,.1); }
+.meta .pill { border-color: rgba(236,185,255,.45); }
+.card:hover, .tile:hover, .lnk:hover, .prow:hover { border-color: rgba(236,185,255,.45); }
+/* loader lavender: soft tinted feature tiles with white text, white headings */
+.tile.hot { background: linear-gradient(135deg, rgba(236,185,255,.16), rgba(236,185,255,.05)); border-color: rgba(236,185,255,.45); }
+.tile.hot h3, .tile.hot p { color: #fff; }
+.tile.hot p { color: rgba(255,255,255,.82); }
+.tile.hot .cat { color: #ecb9ff; border-color: rgba(236,185,255,.45); }
+.tile.hot .ico { background: rgba(236,185,255,.12); border-color: rgba(236,185,255,.3); }
+.avatar { color: #050505; }
+.label, .count { color: #ecb9ff; }
