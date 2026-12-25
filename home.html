@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brendon Ouk · security engineer, reverse engineer</title>
+<meta name="description" content="Self-taught security engineer and reverse engineer, and nursing student. Hypervisors, reverse engineering and secure web engineering.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-bg"></div><div class="sweep"></div>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html">brendon<i>_</i></a><span class="brand-sub">security · reverse engineering</span>
+  <nav class="nav"><a class="on" href="home.html">Home</a><a href="projects.html">Projects</a><a href="writeups.html">Writeups</a><a href="https://github.com/brendonouk-dev">GitHub</a></nav>
+</div></header>
+<div class="ticker"><div class="ticker-in"><b>▸</b> now: RN program at Long Beach City College · hypervisor and memory-analysis research</div></div>
+
+<main>
+<p class="label">about</p>
+<div class="hero">
+  <div>
+    <h1>Brendon<i>.</i></h1>
+    <p class="roles">security engineer / reverse engineer / nursing student</p>
+    <p class="where">Long Beach, CA · <span id="clock">PT</span></p>
+  </div>
+  <p class="bio">Reverse engineer by curiosity, security engineer by habit. I build tools that work below the operating system, take apart compiled software with no source code, and run a hardened production platform on my own. By day I'm a Certified Nursing Assistant studying to be a Registered Nurse, so I care about systems that keep people safe, whether it's a patient or a server.</p>
+</div>
+
+<section>
+<p class="label dot">status</p>
+<div class="status">
+  <div><span class="avatar">BO</span><div><b>Brendon Ouk</b><small>open to remote roles</small></div></div>
+  <div><small>building</small><p>Type-1 hypervisor tooling for live memory analysis</p></div>
+  <div><small>studying</small><p>Registered Nursing, Long Beach City College</p></div>
+</div>
+</section>
+
+<section>
+<p class="label">tech stack</p>
+<div class="stack">
+  <div class="tile wide hot"><span class="cat">reverse eng</span><span class="ico">IDA</span><div><h3>IDA Pro</h3><p>My main tool for taking apart compiled x64 code: decompiling, cross-references, scripting.</p></div></div>
+  <div class="tile"><span class="cat">language</span><span class="ico" style="--c:#f97316">RS</span><h3>Rust</h3></div>
+  <div class="tile"><span class="cat">language</span><span class="ico" style="--c:#60a5fa">C++</span><h3>C++</h3></div>
+  <div class="tile"><span class="cat">language</span><span class="ico" style="--c:#facc15">PY</span><h3>Python</h3></div>
+  <div class="tile"><span class="cat">language</span><span class="ico" style="--c:#fde047">JS</span><h3>JavaScript</h3></div>
+  <div class="tile wide"><span class="cat">hardware</span><span class="ico" style="--c:#38bdf8">VT-x</span><div><h3>Intel VT-x</h3><p>The CPU virtualization my hypervisor is built on: VM exits, page-table walks, every core.</p></div></div>
+  <div class="tile"><span class="cat">scripting</span><span class="ico" style="--c:#a78bfa">AS</span><h3>AngelScript</h3></div>
+  <div class="tile"><span class="cat">low level</span><span class="ico" style="--c:#f87171">ASM</span><h3>x64 assembly</h3></div>
+  <div class="tile"><span class="cat">runtime</span><span class="ico" style="--c:#4ade80">JS</span><h3>Node.js</h3></div>
+  <div class="tile"><span class="cat">reverse eng</span><span class="ico" style="--c:#fb923c">GH</span><h3>Ghidra</h3></div>
+  <div class="tile wide hot"><span class="cat">infra</span><span class="ico">LNX</span><div><h3>Linux</h3><p>Ubuntu servers I run myself: about 25 systemd services behind Caddy, all hardened by hand.</p></div></div>
+  <div class="tile"><span class="cat">server</span><span class="ico" style="--c:#22d3ee">CDY</span><h3>Caddy</h3></div>
+  <div class="tile"><span class="cat">database</span><span class="ico" style="--c:#93c5fd">SQL</span><h3>SQLite</h3></div>
+  <div class="tile"><span class="cat">language</span><span class="ico" style="--c:#c084fc">C#</span><h3>C#</h3></div>
+  <div class="tile"><span class="cat">shell</span><span class="ico" style="--c:#7dd3fc">PS</span><h3>PowerShell</h3></div>
+  <div class="tile"><span class="cat">graphics</span><span class="ico" style="--c:#34d399">D3D</span><h3>Direct3D 11</h3></div>
+  <div class="tile"><span class="cat">shaders</span><span class="ico" style="--c:#f472b6">HLSL</span><h3>HLSL</h3></div>
+  <div class="tile"><span class="cat">protocol</span><span class="ico" style="--c:#e2e8f0">MCP</span><h3>MCP</h3></div>
+  <div class="tile"><span class="cat">tooling</span><span class="ico" style="--c:#f87171">GIT</span><h3>Git</h3></div>
+  <div class="tile wide"><span class="cat">healthcare</span><span class="ico" style="--c:#4ade80">CNA</span><div><h3>Certified Nursing Assistant</h3><p>California certified. Patient care, vital signs, HIPAA, infection control and care documentation.</p></div></div>
+</div>
+</section>
+
+<section>
+<div class="head-row"><p class="label">featured</p><a class="count" href="projects.html">all projects →</a></div>
+<div class="grid">
+  <div class="card"><span class="no">01 / 2026 / <em>writeup</em></span><h3>Type-1 hypervisor</h3><p>Runs underneath Windows and reads a live machine's memory from a layer the OS can't see, with a sandboxed script engine and an AI tool server on top.</p><div class="tags"><span>rust</span><span>c++</span><span>intel vt-x</span><span>angelscript</span></div><a class="go" href="writeups/hypervisor.html">case study →</a></div>
+  <div class="card"><span class="no">02 / 2026 / <em>writeup</em></span><h3>Integrity-check RE</h3><p>Worked out a commercial application's XOR checksum and tamper flag with no source code, then changed protected values without tripping either.</p><div class="tags"><span>ida pro</span><span>x64 asm</span><span>re</span></div><a class="go" href="writeups/integrity-checks.html">case study →</a></div>
+  <div class="card"><span class="no">03 / 2026 / <em>writeup</em></span><h3>Hardened platform</h3><p>Accounts, payments, an admin dashboard and a desktop app I run alone: scrypt, TOTP, rate limits, signed webhooks and signed downloads.</p><div class="tags"><span>python</span><span>linux</span><span>caddy</span></div><a class="go" href="writeups/web-hardening.html">case study →</a></div>
+</div>
+</section>
+
+<section>
+<p class="label">find me</p>
+<div class="links4">
+  <a class="lnk" href="https://github.com/brendonouk-dev"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><div><b>GitHub</b><span>brendonouk-dev</span></div></a>
+  <a class="lnk" href="writeups.html"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 4v4h4M8 12h8M8 15h8M8 18h5" stroke="#b8b8c2" stroke-width="1.6" fill="none"/></svg><div><b>Writeups</b><span>case studies</span></div></a>
+</div>
+</section>
+</main>
+<footer><div class="foot"><span>© 2026 Brendon Ouk</span><span>Long Beach, CA</span></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
