@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
 
 :root {
   --bg: #050505; --panel: #0a0a0b; --panel2: #0e0e10; --line: #19191c; --line2: #26262a;
@@ -277,3 +277,45 @@ body { background: transparent !important; }
 .tile.hot .cat { color: #dcdcdf; border-color: #3a3a3e; }
 .card em, .card .no em { color: #c9cdd6; }
 .prose a, .tm-panel a, footer a { text-decoration: underline; text-decoration-color: #55555a; text-underline-offset: 3px; }
+/* calmer, easier to read: Inter for reading, the menu's Tahoma only for small labels,
+   near-invisible card edges, softer secondary text, one clear feature tile */
+:root { --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --head: Inter, system-ui, sans-serif; }
+html { background: #0c0c0d; }
+.grid-bg { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%278%27 height=%278%27%3E%3Crect width=%271%27 height=%271%27 fill=%27%231b1b1e%27/%3E%3C/svg%3E"); }
+body { font: 15px/1.7 Inter, system-ui, sans-serif; color: #dcdcdf; }
+.hero h1, h1.big, .post h1, .card h3, .tile h3, .prose h2, .prow b, .brand, .tm-head h2 { font-family: Inter, system-ui, sans-serif; }
+.hero h1 { font-weight: 800; letter-spacing: -.045em; }
+h1.big, .post h1 { font-weight: 800; letter-spacing: -.035em; }
+.card h3, .tile h3, .prose h2, .prow b, .tm-head h2 { font-weight: 600; letter-spacing: -.01em; }
+.brand { font-weight: 800; letter-spacing: -.02em; }
+.bio, .intro, .card p, .prow span, .prose p, .prose ul, .prose ol, .tm-panel ul, .tm-lead { color: #9a9aa2; }
+.tile p { color: #8c8c92; }
+.tile h3, .card h3 { color: #ececee; }
+.top { background: rgba(12,12,13,.9); border-bottom-color: #1c1c1f; }
+.ticker { background: transparent; border-bottom-color: #1c1c1f; }
+footer { background: transparent; border-top-color: #1c1c1f; }
+.tile, .card, .lnk, .prow, .shots figure, .tm-pics figure { background: #121214; border: 1px solid #1c1c1f; border-radius: 10px; box-shadow: none; }
+.card .thumb { border-radius: 10px 10px 0 0; border-bottom-color: #1c1c1f; }
+.tile { padding: 18px 18px 16px; min-height: 124px; }
+.card { padding: 24px; }
+.card .thumb { margin: -24px -24px 20px; width: calc(100% + 48px); }
+.tile:hover, .card:hover, .lnk:hover, .prow:hover { border-color: #2c2c30; transform: none; }
+.tile .ico { width: 38px; height: 38px; border-radius: 9px; background: #1a1a1d; border: 1px solid #222226; }
+.tile .ico img { width: 20px; height: 20px; }
+.tile .cat, .tags span { border-color: #222226; background: transparent; color: #6f6f76; border-radius: 999px; }
+.tags span { border-radius: 6px; font-size: 11px; }
+.stack, .grid { gap: 12px; }
+section { margin-top: 72px; }
+.tile.hot { background: #c9cdd6; border-color: #c9cdd6; }
+.tile.hot h3 { color: #101011; }
+.tile.hot p { color: #2a2a2e; }
+.tile.hot .cat { color: #2a2a2e; border-color: rgba(16,16,17,.25); }
+.tile.hot .ico { background: rgba(16,16,17,.08); border-color: rgba(16,16,17,.18); }
+.tile.hot .ico img { filter: brightness(0) invert(.1); }
+.tile.hot.clickable::after { color: #2a2a2e; }
+.chips button { background: transparent; border-color: #222226; border-radius: 999px; }
+.chips button.on { background: #1a1a1d; border-color: #c9cdd6; color: #ececee; }
+.label { color: #8c8c92; font-weight: 700; }
+.label::before { color: #4a4a50; }
+.tm-panel { background: #121214; border-color: #2c2c30; border-radius: 12px; }
+.tm-head .ico { border-radius: 9px; }

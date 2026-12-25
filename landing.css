@@ -93,3 +93,10 @@ body { border-top-color: #ecb9ff; }
 .term .cur { background: #c9cdd6; }
 .prompt { color: #dcdcdf; text-shadow: none; }
 .tile b { color: #dcdcdf; text-shadow: none; }
+/* match the calmer inner pages */
+html { background: #0c0c0d; }
+.nav { background: transparent; border-bottom-color: #1c1c1f; }
+.foot { background: transparent; border-top-color: #1c1c1f; }
+.grid-bg { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%278%27 height=%278%27%3E%3Crect width=%271%27 height=%271%27 fill=%27%231b1b1e%27/%3E%3C/svg%3E"); }
+.tile { background: #121214; border-color: #1c1c1f; border-radius: 12px; box-shadow: none; }
+.login { background: transparent; border-color: #2c2c30; border-radius: 6px; }
