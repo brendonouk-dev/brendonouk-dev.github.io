@@ -356,3 +356,11 @@ section { margin-top: 72px; }
 .tm-panel { border-top: 1px solid #2c2c30; }
 .tm-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 12px 12px 0 0; background: linear-gradient(90deg, #c9cdd6, #ecb9ff); }
 .bio::after { background: linear-gradient(90deg, #c9cdd6, #ecb9ff); opacity: .55; }
+/* bigger left side of the hero, centred against the bio; featured cards fill the row */
+.hero { align-items: center; grid-template-columns: 1fr 1.05fr; }
+.hero > div:first-child { padding-top: 0; }
+.hero h1 { font-size: clamp(72px, 9.5vw, 168px); line-height: .92; margin-bottom: 30px; }
+.roles { font-size: clamp(15px, 1.25vw, 19px); color: #c4c4ca; }
+.where { font-size: clamp(12.5px, .95vw, 15px); margin-top: 8px; }
+.grid.featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .grid.featured { grid-template-columns: 1fr; } }
