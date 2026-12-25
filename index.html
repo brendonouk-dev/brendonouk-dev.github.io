@@ -8,12 +8,12 @@
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="landing.css">
 <link rel="prefetch" href="home.html">
 </head>
 <body>
-<div class="grid-bg"></div><div class="sweep"></div>
+<div class="grid-bg"></div>
 
 <header class="nav">
   <nav class="links" aria-label="Main">
@@ -25,22 +25,20 @@
 </header>
 
 <main class="hero">
-  <div class="word-wrap">
+  <div class="left">
+    <pre class="term" id="term" aria-hidden="true"></pre>
     <canvas id="word" role="img" aria-label="Brendon"></canvas>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <canvas id="rings"></canvas>
+  <div class="logos" aria-label="Languages and tools I use">
+    <div class="col up" id="c1"></div>
+    <div class="col down" id="c2"></div>
+    <div class="col up slow" id="c3"></div>
   </div>
 </main>
 
 <footer class="foot">
   <p class="sub">security engineer / reverse engineer / nursing student</p>
   <p class="prompt" id="prompt" role="button" tabindex="0"><span class="key">Press any key to enter</span><span class="tap">Tap to enter</span></p>
-  <nav aria-label="Footer">
-    <a href="projects.html">Projects</a>
-    <span aria-hidden="true">/</span>
-    <a href="writeups.html">Writeups</a>
-  </nav>
   <p>&copy; 2026 Brendon Ouk</p>
 </footer>
 
