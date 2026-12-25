@@ -100,3 +100,6 @@ html { background: #0c0c0d; }
 .grid-bg { background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%278%27 height=%278%27%3E%3Crect width=%271%27 height=%271%27 fill=%27%231b1b1e%27/%3E%3C/svg%3E"); }
 .tile { background: #121214; border-color: #1c1c1f; border-radius: 12px; box-shadow: none; }
 .login { background: transparent; border-color: #2c2c30; border-radius: 6px; }
+/* the menu's accent bar along the top */
+body { border-top: 0 !important; }
+body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 5; background: linear-gradient(90deg, #c9cdd6, #ecb9ff); }
