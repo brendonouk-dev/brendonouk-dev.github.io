@@ -190,9 +190,10 @@
     if (e.key === " ") e.preventDefault();
     enter();
   });
-  document.addEventListener("pointerdown", function (e) {
+  document.addEventListener("click", function (e) {
     if (e.button && e.button !== 0) return;
-    if (e.target.closest && e.target.closest("a, .nav, .logos, #word, .term")) return;
+    if (e.target.closest && e.target.closest("a, .nav")) return;
+    if (window.getSelection && String(window.getSelection()).length) return;
     enter();
   });
   window.addEventListener("pageshow", function (e) {
