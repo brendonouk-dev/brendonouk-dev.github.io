@@ -34,7 +34,7 @@
     setTimeout(step, 350);
   }
 
-  var WORD = "BRENDON";
+  var WORD = "BRENDON", SUB = "SECURITY ENGINEER";
   var word = document.getElementById("word");
   var CW = 6, CH = 8, FONT = '700 8px "Space Mono", ui-monospace, monospace';
   var cells = null, timer = 0, glitch = null;
@@ -44,42 +44,40 @@
     clearInterval(timer);
     var cssW = word.parentNode.clientWidth;
     var cols = Math.max(40, Math.floor(cssW / CW));
-    var probe = document.createElement("canvas").getContext("2d");
-    probe.font = "100px 'Anton', Impact, sans-serif";
-    if ("letterSpacing" in probe) probe.letterSpacing = "4px";
-    var mt = probe.measureText(WORD);
-    var ink = (mt.actualBoundingBoxRight || mt.width) + (mt.actualBoundingBoxLeft || 0);
-    var cap = mt.actualBoundingBoxAscent || 72;
-    var size = 100 * (cols * CW * 0.985) / ink;
-    var rows = Math.ceil(cap * size / 100 / CH);
-    var rRows = Math.round(rows * 0.5), gapRows = 2;
-    var total = rows + gapRows + rRows;
-
-    var m = document.createElement("canvas");
-    m.width = cols * CW; m.height = rows * CH;
-    var mg = m.getContext("2d");
-    mg.font = size + "px 'Anton', Impact, sans-serif";
-    if ("letterSpacing" in mg) mg.letterSpacing = (4 * size / 100) + "px";
-    mg.fillStyle = "#fff";
-    mg.fillText(WORD, (mt.actualBoundingBoxLeft || 0) * size / 100, Math.round(cap * size / 100));
-    var data = mg.getImageData(0, 0, m.width, m.height).data;
-    function on(c, r) {
-      var hit = 0;
-      for (var dy = 2; dy < CH; dy += 3) for (var dx = 1; dx < CW; dx += 2) if (data[((r * CH + dy) * m.width + c * CW + dx) * 4 + 3] > 128) hit++;
-      return hit >= 6;
+    function mask(text, maxRows) {
+      var probe = document.createElement("canvas").getContext("2d");
+      probe.font = "100px 'Anton', Impact, sans-serif";
+      if ("letterSpacing" in probe) probe.letterSpacing = "4px";
+      var mt = probe.measureText(text);
+      var ink = (mt.actualBoundingBoxRight || mt.width) + (mt.actualBoundingBoxLeft || 0);
+      var cap = mt.actualBoundingBoxAscent || 72;
+      var size = 100 * (cols * CW * 0.985) / ink;
+      if (maxRows && cap * size / 100 > maxRows * CH) size = 100 * maxRows * CH / cap;
+      var rows = Math.ceil(cap * size / 100 / CH);
+      var m = document.createElement("canvas");
+      m.width = cols * CW; m.height = rows * CH;
+      var mg = m.getContext("2d");
+      mg.font = size + "px 'Anton', Impact, sans-serif";
+      if ("letterSpacing" in mg) mg.letterSpacing = (4 * size / 100) + "px";
+      mg.fillStyle = "#fff";
+      mg.fillText(text, (mt.actualBoundingBoxLeft || 0) * size / 100, Math.round(cap * size / 100));
+      var data = mg.getImageData(0, 0, m.width, m.height).data;
+      return { rows: rows, on: function (c, r) {
+        var hit = 0;
+        for (var dy = 2; dy < CH; dy += 3) for (var dx = 1; dx < CW; dx += 2) if (data[((r * CH + dy) * m.width + c * CW + dx) * 4 + 3] > 128) hit++;
+        return hit >= 6;
+      } };
     }
+    var name = mask(WORD), rows = name.rows;
+    var sub = mask(SUB, Math.max(7, Math.round(rows * 0.5))), gapRows = 3;
+    var total = rows + gapRows + sub.rows;
     cells = [];
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-      if (on(c, r)) cells.push({ c: c, r: r, ch: Math.random() < 0.5 ? "0" : "1", a: 0.82 + Math.random() * 0.18 });
+      if (name.on(c, r)) cells.push({ c: c, r: r, ch: Math.random() < 0.5 ? "0" : "1", a: 0.82 + Math.random() * 0.18 });
     }
     var main = cells.length;
-    for (var rr = 0; rr < rRows; rr++) {
-      var src = rows - 1 - Math.floor(rr * rows / rRows);
-      var keep = Math.pow(1 - rr / rRows, 1.3) * 0.6;
-      for (var c2 = 0; c2 < cols; c2++) {
-        if (!on(c2, src) || Math.random() > keep) continue;
-        cells.push({ c: c2, r: rows + gapRows + rr, ch: Math.random() < 0.5 ? "0" : "1", a: (0.1 + 0.32 * (1 - rr / rRows)) * (0.7 + Math.random() * 0.3) });
-      }
+    for (var r2 = 0; r2 < sub.rows; r2++) for (var c2 = 0; c2 < cols; c2++) {
+      if (sub.on(c2, r2)) cells.push({ c: c2, r: rows + gapRows + r2, ch: Math.random() < 0.5 ? "0" : "1", a: 0.42 + Math.random() * 0.16 });
     }
 
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
