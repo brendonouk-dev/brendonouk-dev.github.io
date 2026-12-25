@@ -1,6 +1,6 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var RED = "236,185,255";
+  var RED = "245,245,247";
 
   var LINES = [
     ["> vmrun rax=vmcb", 0],
