@@ -198,3 +198,9 @@ main { padding-left: 40px; padding-right: 40px; }
 .post { grid-template-columns: 240px minmax(0, 780px); }
 /* diagram at the top of each card */
 .card .thumb { display: block; width: calc(100% + 44px); max-width: none; height: auto; aspect-ratio: 760 / 400; margin: -22px -22px 18px; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; background: #0a0a0b; }
+/* real screenshots */
+.card .thumb.shot { object-fit: cover; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
+.shots figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.shots img { display: block; width: 100%; aspect-ratio: 760 / 400; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
+.shots figcaption { padding: 12px 16px; font-size: 13px; color: var(--soft); }

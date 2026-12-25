@@ -42,6 +42,7 @@
 </table>
 
 <h2 id="sessions-and-pages">Sessions and pages</h2>
+<img class="figure" src="../assets/shots/docs-code.png" alt="Code: HMAC-signed cookie check and strict security headers">
 <ul>
 <li><b>Sessions</b> are random tokens, stored on the server only as hashes, so a leaked database holds no usable session. They are sent in <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code> cookies.</li>
 <li><b>Cross-site requests:</b> any request that changes data must carry a same-site <code>Origin</code> header.</li>
