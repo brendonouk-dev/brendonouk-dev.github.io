@@ -76,3 +76,8 @@ body { border-top: 2px solid #ecb9ff; }
 .foot { background: #101011; border-top: 1px solid #28282b; }
 .term { color: #8c8c92; }
 .grid-bg { background: radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1.4px) 0 0 / 28px 28px; }
+/* the name as real text: sharp at any size and selectable */
+#word { width: 100%; position: relative; }
+#word .bin { margin: 0; font: 700 9px/10px "Space Mono", ui-monospace, monospace; white-space: pre; letter-spacing: 0; color: #f5f5f7; user-select: text; overflow: hidden; }
+#word .bin.sub { margin-top: 30px; color: rgba(245,245,247,.5); }
+#word .bin::selection { background: #ecb9ff; color: #141416; }

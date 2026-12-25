@@ -36,14 +36,20 @@
 
   var WORD = "BRENDON", SUB = "SECURITY ENGINEER";
   var word = document.getElementById("word");
-  var CW = 6, CH = 8, FONT = '700 8px "Space Mono", ui-monospace, monospace';
-  var cells = null, timer = 0, glitch = null;
+  var FONT_PX = 9, LINE_PX = 10, CW = 6, CH = LINE_PX;
+  var timer = 0;
 
   function buildWord() {
     if (!word) return;
     clearInterval(timer);
-    var cssW = word.parentNode.clientWidth;
-    var cols = Math.max(40, Math.floor(cssW / CW));
+    var pm = document.createElement("span");
+    pm.className = "bin";
+    pm.style.cssText = "position:absolute;visibility:hidden";
+    pm.textContent = "0101010101010101010101010101010101010101";
+    word.appendChild(pm);
+    CW = pm.getBoundingClientRect().width / 40 || 6;
+    word.removeChild(pm);
+    var cols = Math.max(40, Math.floor(word.clientWidth / CW));
     function mask(text, maxRows) {
       var probe = document.createElement("canvas").getContext("2d");
       probe.font = "100px 'Anton', Impact, sans-serif";
@@ -55,66 +61,58 @@
       if (maxRows && cap * size / 100 > maxRows * CH) size = 100 * maxRows * CH / cap;
       var rows = Math.ceil(cap * size / 100 / CH);
       var m = document.createElement("canvas");
-      m.width = cols * CW; m.height = rows * CH;
+      m.width = Math.ceil(cols * CW); m.height = rows * CH;
       var mg = m.getContext("2d");
       mg.font = size + "px 'Anton', Impact, sans-serif";
       if ("letterSpacing" in mg) mg.letterSpacing = (4 * size / 100) + "px";
       mg.fillStyle = "#fff";
       mg.fillText(text, (mt.actualBoundingBoxLeft || 0) * size / 100, Math.round(cap * size / 100));
       var data = mg.getImageData(0, 0, m.width, m.height).data;
-      return { rows: rows, on: function (c, r) {
-        var hit = 0;
-        for (var dy = 2; dy < CH; dy += 3) for (var dx = 1; dx < CW; dx += 2) if (data[((r * CH + dy) * m.width + c * CW + dx) * 4 + 3] > 128) hit++;
-        return hit >= 6;
-      } };
+      var grid = [];
+      for (var r = 0; r < rows; r++) {
+        var line = [];
+        for (var c = 0; c < cols; c++) {
+          var hit = 0, x0 = Math.floor(c * CW);
+          for (var dy = 2; dy < CH; dy += 3) for (var dx = 1; dx < CW; dx += 2) if (data[((r * CH + dy) * m.width + x0 + dx) * 4 + 3] > 128) hit++;
+          line.push(hit >= 6 ? (Math.random() < 0.5 ? "0" : "1") : " ");
+        }
+        grid.push(line);
+      }
+      return grid;
     }
-    var name = mask(WORD), rows = name.rows;
-    var sub = mask(SUB, Math.max(7, Math.round(rows * 0.5))), gapRows = 3;
-    var total = rows + gapRows + sub.rows;
-    cells = [];
-    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-      if (name.on(c, r)) cells.push({ c: c, r: r, ch: Math.random() < 0.5 ? "0" : "1", a: 0.82 + Math.random() * 0.18 });
+    var name = mask(WORD), sub = mask(SUB, Math.max(7, Math.round(name.length * 0.5)));
+    word.innerHTML = '<pre class="bin main"></pre><pre class="bin sub"></pre>';
+    var preMain = word.children[0], preSub = word.children[1];
+    var glitch = null;
+    function render() {
+      preMain.textContent = name.map(function (l, r) {
+        var t = l.join("").replace(/\s+$/, "");
+        if (glitch && r >= glitch[0] && r < glitch[0] + glitch[1]) t = glitch[2] > 0 ? " ".repeat(glitch[2]) + t : t.slice(-glitch[2]);
+        return t;
+      }).join("\n");
+      preSub.textContent = sub.map(function (l) { return l.join("").replace(/\s+$/, ""); }).join("\n");
     }
-    var main = cells.length;
-    for (var r2 = 0; r2 < sub.rows; r2++) for (var c2 = 0; c2 < cols; c2++) {
-      if (sub.on(c2, r2)) cells.push({ c: c2, r: rows + gapRows + r2, ch: Math.random() < 0.5 ? "0" : "1", a: 0.42 + Math.random() * 0.16 });
-    }
-
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    word.width = Math.round(cols * CW * dpr);
-    word.height = Math.round(total * CH * dpr);
-    word.style.aspectRatio = cols * CW + " / " + total * CH;
-    var ctx = word.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    function draw() {
-      ctx.clearRect(0, 0, cols * CW, total * CH);
-      ctx.font = FONT;
-      ctx.textBaseline = "top";
-      for (var i = 0; i < cells.length; i++) {
-        var k = cells[i], x = k.c * CW;
-        if (glitch && i < main && k.r >= glitch[0] && k.r < glitch[0] + glitch[1]) x += glitch[2];
-        ctx.fillStyle = "rgba(" + RED + "," + k.a.toFixed(2) + ")";
-        ctx.fillText(k.ch, x, k.r * CH);
+    function flip(grid, share) {
+      for (var r = 0; r < grid.length; r++) for (var c = 0; c < grid[r].length; c++) {
+        var ch = grid[r][c];
+        if (ch !== " " && Math.random() < share) grid[r][c] = ch === "0" ? "1" : "0";
       }
     }
-    draw();
+    render();
     if (reduce) return;
     var nextGlitch = Date.now() + 2500;
     timer = setInterval(function () {
-      for (var n = Math.ceil(cells.length * 0.035); n > 0; n--) {
-        var k = cells[(Math.random() * cells.length) | 0];
-        k.ch = k.ch === "0" ? "1" : "0";
-      }
+      if (window.getSelection && String(window.getSelection()).length) return;
+      flip(name, 0.035); flip(sub, 0.035);
       var now = Date.now();
       if (!glitch && now > nextGlitch) {
-        glitch = [(Math.random() * rows) | 0, 1 + ((Math.random() * 3) | 0), (Math.random() < 0.5 ? -1 : 1) * (CW * (2 + ((Math.random() * 5) | 0)))];
+        glitch = [(Math.random() * name.length) | 0, 1 + ((Math.random() * 3) | 0), (Math.random() < 0.5 ? -1 : 1) * (2 + ((Math.random() * 5) | 0))];
         glitch.until = now + 140;
       } else if (glitch && now > glitch.until) {
         glitch = null;
         nextGlitch = now + 2200 + Math.random() * 3500;
       }
-      draw();
+      render();
     }, 110);
   }
 
@@ -152,14 +150,14 @@
   var resizeTimer = 0, lastW = -1;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { if (word && word.parentNode.clientWidth !== lastW) { lastW = word.parentNode.clientWidth; buildWord(); } }, 150);
+    resizeTimer = setTimeout(function () { if (word && word.clientWidth !== lastW) { lastW = word.clientWidth; buildWord(); } }, 150);
   });
 
   var shown = false;
   function reveal() {
     if (shown) return;
     shown = true;
-    if (word) lastW = word.parentNode.clientWidth;
+    if (word) lastW = word.clientWidth;
     buildWord();
     document.body.classList.add("ready");
     typeLines();
@@ -194,7 +192,7 @@
   });
   document.addEventListener("pointerdown", function (e) {
     if (e.button && e.button !== 0) return;
-    if (e.target.closest && e.target.closest("a, .nav, .logos")) return;
+    if (e.target.closest && e.target.closest("a, .nav, .logos, #word, .term")) return;
     enter();
   });
   window.addEventListener("pageshow", function (e) {
