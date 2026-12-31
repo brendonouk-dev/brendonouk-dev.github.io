@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A type-1 hypervisor for live memory analysis · Brendon Ouk</title>
-<link rel="stylesheet" href="../style.css?v=11bd7eb9">
+<link rel="stylesheet" href="../style.css?v=b6bf4201">
 </head>
 <body>
 <div class="grid-bg"></div><div class="sweep"></div>
@@ -16,51 +16,142 @@
 <main>
 <div class="post">
 <aside class="toc"><span class="k">contents</span>
+<a href="#at-a-glance">At a glance</a>
+<a href="#where-it-came-from">Where it came from</a>
 <a href="#why-below-the-operating-system">Why below the operating system</a>
-<a href="#how-it-is-built">How it is built</a>
-<a href="#sandboxed-scripts">Sandboxed scripts</a>
-<a href="#a-tool-server-for-ai-assistants">A tool server for AI assistants</a>
-<a href="#testing-and-auditing-it">Testing and auditing it</a>
+<a href="#how-a-boot-works">How a boot works</a>
+<a href="#what-the-hypervisor-intercepts">What it intercepts</a>
+<a href="#bring-up-on-real-hardware">Bring-up on real hardware</a>
+<a href="#a-crash-on-someone-elses-machine">A crash on someone else's machine</a>
+<a href="#it-only-runs-when-asked">It only runs when asked</a>
+<a href="#reading-and-writing-memory-safely">Reading and writing memory safely</a>
+<a href="#measuring-what-an-exit-costs">Measuring what an exit costs</a>
+<a href="#hardening-against-bad-input">Hardening against bad input</a>
+<a href="#scripts-and-an-ai-tool-server">Scripts and an AI tool server</a>
+<a href="#engineering-rules">Engineering rules</a>
+<a href="#timeline">Timeline</a>
 <a href="#what-i-took-from-it">What I took from it</a>
 </aside>
 <article>
 <p class="crumb"><a href="../home.html">~</a> / <a href="../writeups.html">writeups</a> / a type-1 hypervisor for live memory analysis</p>
 <p class="label">writeup</p>
 <h1>A type-1 hypervisor for live memory analysis</h1>
-<div class="meta"><span>2026</span><span>/</span><span>2 min read</span></div>
-<div class="tags"><span>rust</span><span>c++</span><span>intel vt-x</span><span>angelscript</span><span>mcp</span></div>
+<div class="meta"><span>2026</span><span>/</span><span>12 min read</span></div>
+<div class="tags"><span>rust</span><span>c++</span><span>amd-v / svm</span><span>uefi</span><span>angelscript</span><span>mcp</span></div>
 <div class="prose">
-<p class="lead">I built a hypervisor that runs underneath Windows, so I can read and analyse a live machine's memory from a layer the operating system cannot see or control. On top of it sits a sandboxed script engine and a tool server that AI assistants can drive.</p>
+<p class="lead">A hypervisor that starts from UEFI firmware before Windows, takes over the processor's virtualization hardware, and then runs Windows on top of it as a guest. From underneath, it can read and analyse a live machine's memory from a layer the operating system cannot see or control. Above it sit a sandboxed script engine and a tool server that AI assistants can drive.</p>
 
-<img class="figure" src="../assets/hypervisor.svg" alt="Layers: hardware with Intel VT-x, the hypervisor below Windows, Windows and the target program above, and the analysis tools reading memory through the hypervisor.">
+<img class="figure" src="../assets/hypervisor.svg" alt="Layers: the CPU with AMD-V, the hypervisor below Windows, Windows and the target program above, and the analysis tools reading memory through the hypervisor's API.">
+
+<h2 id="at-a-glance">At a glance</h2>
+<div class="facts">
+<div><b>AMD-V (SVM)</b><span>x86-64, Zen 3 and Zen 5 tested</span></div>
+<div><b>UEFI</b><span>loads before Windows</span></div>
+<div><b>Rust, no_std</b><span>loader and core, no OS underneath</span></div>
+<div><b>Ed25519</b><span>signed, one-use boot gate</span></div>
+<div><b>2,708</b><span>unit tests in the workspace</span></div>
+<div><b>2 machines</b><span>Windows 11 booted on bare metal</span></div>
+</div>
+
+<h2 id="where-it-came-from">Where it came from</h2>
+<p><b>First version: a driver in C++ (October 2026).</b> I started with a hypervisor that loads as a Windows kernel driver and virtualizes the machine Windows is already running on. Getting its first round trip working (a program asks the hypervisor a question with <code>VMMCALL</code> and gets an answer back) took weeks of silent reboots and crash dumps. The best bug of that stretch: Windows kept stopping with <code>EXCEPTION_ON_INVALID_STACK</code> (0x1AA), which looked like a shadow-stack problem. Reading the dump showed a null-pointer read inside my exit handler instead. My assembly entry stub had placed the saved guest context exactly where the Windows x64 calling convention reserves 32 bytes of "home space" for the function being called, and the compiler-generated prologue of that function was spilling registers over it. Moving the context out of that slot fixed it. On 28 October the first authenticated round trip came back on a Ryzen 7 9800X3D running Windows 11 25H2.</p>
+<p><b>Current version: boot-time, in Rust (from 29 November 2026).</b> A driver starts after Windows, so Windows has already set the machine up the way it wants. To start underneath it instead, the current version is a UEFI hypervisor written in Rust. The sections below describe the design as a whole, and mark which parts are my own work.</p>
 
 <h2 id="why-below-the-operating-system">Why below the operating system</h2>
-<p>A tool that runs inside Windows can be seen, and blocked, by anything else running there, including kernel drivers. A hypervisor uses the CPU's virtualization support (Intel VT-x) to run beneath the OS. Windows keeps running as a guest, and the hypervisor can read guest memory without placing any code inside the program being studied.</p>
+<p>A tool that runs inside Windows can be seen, and blocked, by anything else running there, including kernel drivers. A hypervisor uses the processor's virtualization extension (AMD-V, also called SVM) to run beneath the OS. Windows keeps running as a guest, directly on the hardware, and the hypervisor can read guest memory without placing any code inside the program being studied. This is the same idea behind memory forensics and malware analysis sandboxes: observe from a layer the subject cannot tamper with.</p>
 
-<h2 id="how-it-is-built">How it is built</h2>
+<h2 id="how-a-boot-works">How a boot works</h2>
+<p>There are two UEFI images:</p>
+<ol>
+<li><b>The loader</b> runs first. It records the state the firmware was running with, reserves the one block of physical memory the hypervisor will own, loads (but does not start) Windows' boot manager, and maps the hypervisor at a randomized high address.</li>
+<li><b>The core</b> takes over that address space, sets up its own descriptor tables and virtualization state, and drops the firmware's mappings.</li>
+<li>The first processor enters the guest through a <b>two-page portal</b>. The portal starts the already-loaded boot manager and wraps <code>ExitBootServices</code>, so the hypervisor learns the exact moment the firmware's services stop existing.</li>
+<li>Only then are the other processors started. Each joins the same guest and waits for Windows to bring it up, the way a processor still held in reset would.</li>
+<li>Once the guest has left the portal behind, nested page tables present the hypervisor's whole memory block to the guest as an unchanging page of zeroes. To Windows, the machine looks like the hardware it would have seen with nothing underneath.</li>
+</ol>
+
+<h2 id="what-the-hypervisor-intercepts">What the hypervisor intercepts</h2>
+<p>Almost everything the guest does goes straight to the hardware. The processor hands control to the hypervisor (a "VM exit") only for what must be handled: privileged state, accesses to the hypervisor's own memory, and a short list of instructions and registers. Each exit is decoded, handled in Rust, and the guest resumes. Larger pieces:</p>
 <ul>
-<li><b>Boot-time start.</b> It loads during boot, before Windows, and hands control to Windows as a guest.</li>
-<li><b>Exit handling.</b> The CPU hands control to the hypervisor on chosen events (VM exits). Each kind of exit has its own handler, written in Rust.</li>
-<li><b>Address translation.</b> To read a program's memory it walks that process's page tables itself, so a read does not depend on the OS's help.</li>
-<li><b>Multi-core.</b> Every CPU core is brought up under the hypervisor, including the cores Windows starts later.</li>
+<li><b>Nested paging.</b> A second level of page tables, owned by the hypervisor, sits under the guest's own. It is how the hypervisor's memory is hidden and how guest memory is reached.</li>
+<li><b>Nested virtualization.</b> The guest may itself be a hypervisor. Windows' own Hyper-V (used by Virtualization-Based Security and Memory Integrity) runs on top, with its own guests, so the hypervisor composes page tables and virtualizes the SVM extension for it.</li>
+<li><b>Interrupts.</b> Where the processor has AVIC, the hardware delivers the guest's interrupts itself; otherwise an emulated local APIC does.</li>
+<li><b>A virtual TPM 2.0</b>, built from Microsoft's reference implementation, running as a guest of its own.</li>
+<li><b>Processor errata.</b> I added a workaround for a Zen 5 erratum by replacing the guest's <code>INVLPGA</code> with a full flush of that processor's translation block, and later made it precise for the case where a guest names its own address space.</li>
 </ul>
 
-<h2 id="sandboxed-scripts">Sandboxed scripts</h2>
-<p>Analysis logic runs as AngelScript scripts in a host process, not in the hypervisor. A script can only do what the host's API allows: read memory, scan for patterns, draw an overlay, and write through guarded calls. Each write is logged and can be undone.</p>
+<h2 id="bring-up-on-real-hardware">Bring-up on real hardware</h2>
+<p>It booted under QEMU on the first day. Getting Windows 11 to the desktop on a real machine (ASUS X670E, Ryzen 7 9800X3D) took five more days and four separate root causes:</p>
+<ol>
+<li><b>IOMMU programming</b> done at load made Windows' boot manager fail with <code>0xC00000BB</code>. I made it optional and kept it off for bring-up.</li>
+<li><b>A performance-counter register write</b> faulted inside the hypervisor itself. It now goes through a probe that survives a fault.</li>
+<li><b>Clock compensation</b> that subtracted the hypervisor's own time from the guest's counters froze the Windows kernel during clock calibration. I turned it off.</li>
+<li><b>My own diagnostics.</b> A per-event status line was being drawn to the screen around 750,000 times per boot, slow enough that the boot never left the spinner. I reduced it to power-of-two counts.</li>
+</ol>
+<p>Windows 11 reached the desktop on 4 December. A program running as an ordinary user then asked the hypervisor for its interrupt controller state and got a valid answer, proof it was running underneath. The same day, the virtual APIC, the virtual TPM and nested virtualization were turned on one at a time, each booting to the desktop. Each image that boots is kept with its hashes, so there is always a known-good build to go back to.</p>
+<p>Two habits made this possible. QEMU has a <code>--no-hypervisor</code> mode that boots the same disk on bare firmware, so any guest fault can be checked against a run with nothing underneath. And every bare-metal image was built from a fixed matrix of feature combinations, so a failure points at one changed switch, not at everything.</p>
 
-<h2 id="a-tool-server-for-ai-assistants">A tool server for AI assistants</h2>
-<p>I wrote an MCP (Model Context Protocol) server that exposes the platform's tools: memory reads, pattern and pointer scans, disassembly, and module and thread listings. An assistant can investigate a program step by step, and every call goes through the same permission checks as a script. I also documented every API function, served from <a href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/docs-server">a key-protected docs server</a>.</p>
+<h2 id="a-crash-on-someone-elses-machine">A crash on someone else's machine</h2>
+<p>When the hypervisor cannot continue, it freezes every processor and draws a crash report on screen: the cause, each processor's recent exit history, and the memory around the fault, as text and as QR codes. I wrote a script that reassembles those QR codes from phone photos.</p>
+<p>The first boot on another person's machine (Ryzen 7 5800X, Zen 3, with Memory Integrity on) stopped with a double fault. Decoding the photo of the report showed that Hyper-V, running nested, had been resumed after its own guest ran while still holding its guest's task and segment state, and an interrupt arrived before it could switch back. Zen 5 has two hardware features (virtual NMI and virtual GIF) that close that window, and Zen 3 does not. The fix was to deliver interrupts in software when nesting on processors without them. That machine booted into Windows on 24 December, the first boot on hardware other than mine.</p>
+<p>I also added a stop record: the reason for the last stop is kept in the real-time clock's battery-backed memory, so it survives the reset and can be read on the next boot even if nobody photographed the screen.</p>
 
-<h2 id="testing-and-auditing-it">Testing and auditing it</h2>
+<h2 id="it-only-runs-when-asked">It only runs when asked</h2>
+<p>Software that sits under the operating system should not start because a file happens to be on a disk. I built a gate into the loader:</p>
 <ul>
-<li><b>Known-good builds.</b> Every change is tested in virtual machines first, and builds that pass are kept so there is always one to roll back to.</li>
-<li><b>Kernel test driver.</b> A custom Windows driver checks that the hypervisor behaves correctly before each use.</li>
-<li><b>Detection audit.</b> Anti-tamper software looks for signs of virtualization, such as timing differences, CPU feature flags and unexpected behaviour on certain instructions. I listed those methods, tested my build against each, and wrote dated audit, detection and portability reviews of the results.</li>
-<li><b>Written rules.</b> Design documents set numbered rules with testable requirements, so each rule has a check.</li>
+<li>A boot virtualizes only if it was armed by a 192-byte token signed with Ed25519 by a server, written into a UEFI variable.</li>
+<li>The token names <b>this machine</b> (a SHA-256 of its SMBIOS system UUID) and <b>this image</b> (a SHA-256 of the hypervisor binary). The loader checks both against the machine it is on and the bytes it just read.</li>
+<li>The variable is deleted as soon as it is read, so a boot that stops anywhere afterwards comes back unarmed. The issue time of each accepted token is kept in a variable the OS cannot reach, and a later token must be newer, so each token works once.</li>
+<li>An unarmed boot reads that one variable and hands over to the Windows boot manager untouched, before anything is drawn or logged.</li>
+<li>Shipping builds refuse the test signing key and refuse unknown build features, and the build stops on any failed step.</li>
 </ul>
+
+<h2 id="reading-and-writing-memory-safely">Reading and writing memory safely</h2>
+<p>Tools inside Windows talk to the hypervisor through a versioned hypercall interface that needs no driver: an ordinary process issues the instruction. On top of it I built a process-memory interface:</p>
+<ul>
+<li><b>Reads by process.</b> The hypervisor follows Windows' address-space switches, finds which page tables belong to which process, and walks them itself, so a read does not depend on the OS. A reader can check it is still looking at the same process, and page tables of processes that have ended are forgotten.</li>
+<li><b>Checked writes.</b> A write is a compare-and-replace: it happens only if memory still holds what the caller expects, and aligned 16-byte replacements happen in one locked instruction. What a write overwrites is recorded before it is made, so it can be undone, and writes into processes the system needs are refused.</li>
+<li><b>Batches.</b> A list of reads, or a list of compared replacements, is served in one exit instead of one exit each, and one cache of the guest's page tables is reused across every walk in the call.</li>
+<li><b>Bounded calls.</b> I measured how long the largest call holds a processor, and capped a single call at 64 KiB, which covers what every caller asks for.</li>
+</ul>
+
+<h2 id="measuring-what-an-exit-costs">Measuring what an exit costs</h2>
+<p>Every exit takes time away from the guest, so I added an optional measurement build that splits each exit into three parts (leaving the guest, handling, and re-entering) and probes the expensive paths: page-table mapping, performance counters, nested page faults, port I/O and sleep. A readout tool prints the results. The numbers decided which paths were worth optimizing, such as skipping a counter-register write when it already holds the value.</p>
+
+<h2 id="hardening-against-bad-input">Hardening against bad input</h2>
+<p>A hypervisor sits below everything, so any input it trusts by mistake is a way to crash the whole machine. Fixes I made:</p>
+<ul>
+<li>Arithmetic overflows in the firmware-variable intercept, nested page mapping and the portal.</li>
+<li>An intercepted instruction whose bytes no longer decode (the guest changed them) is retried, with a per-processor limit, instead of stopping the machine.</li>
+<li>A port access whose operand cannot be performed is dropped and the guest stepped past it, the same way the memory path already did.</li>
+<li>A boot event-log record that declares more digests than its header allows is refused.</li>
+<li>A PCI capability that does not decode is treated as absent, not as a reason to refuse the boot.</li>
+<li>A processor the guest parked is left out of the watchdog's deadline, so an idle core is not mistaken for a hung one.</li>
+</ul>
+
+<h2 id="scripts-and-an-ai-tool-server">Scripts and an AI tool server</h2>
+<p>Analysis logic does not run in the hypervisor. It runs as AngelScript scripts in a host process I wrote. A script can only do what the host's API allows: read memory, scan for patterns, draw an overlay, and write through the checked calls above. Each write is logged and can be undone.</p>
+<p>I also wrote an MCP (Model Context Protocol) server that exposes the same tools to AI assistants: memory reads, pattern and pointer scans, disassembly, and module and thread listings. An assistant can investigate a program step by step, and every call goes through the same permission checks as a script. Every API function is documented, served from <a href="https://github.com/brendonouk-dev/brendonouk-dev.github.io/tree/main/code/docs-server">a key-protected docs server</a>.</p>
+
+<h2 id="engineering-rules">Engineering rules</h2>
+<ul>
+<li><b>Mechanical quality gates.</b> Every compiler warning is an error, all of Clippy's pedantic lints are denied, and every <code>unsafe</code> block needs a <code>SAFETY:</code> comment explaining why it is sound (795 of them).</li>
+<li><b>Tests.</b> 2,708 unit tests across the workspace run on the build machine. The hypervisor itself is tested under QEMU before any image reaches real hardware.</li>
+<li><b>Written reviews.</b> Before changes ship, I write dated audits and check every claim in them against the code. Comments and docs that stopped being true are corrected in their own commits.</li>
+</ul>
+
+<h2 id="timeline">Timeline</h2>
+<table>
+<tr><td>28 Oct 2026</td><td>First version (C++ driver): first authenticated hypercall round trip on Zen 5</td></tr>
+<tr><td>29 Nov 2026</td><td>Boot-time version in Rust boots under QEMU</td></tr>
+<tr><td>4 Dec 2026</td><td>Windows 11 to the desktop on bare metal; virtual APIC, virtual TPM and nesting on</td></tr>
+<tr><td>16 Dec 2026</td><td>Signed, machine-bound, one-use boot gate</td></tr>
+<tr><td>21–24 Dec 2026</td><td>Process-memory interface: checked writes, batches, bounded calls</td></tr>
+<tr><td>24 Dec 2026</td><td>First boot on a second machine (Zen 3) after decoding its crash report</td></tr>
+</table>
 
 <h2 id="what-i-took-from-it">What I took from it</h2>
-<p>The same techniques defenders use for memory forensics and malware analysis, such as reading memory from outside the OS and checking a system for signs of tampering, are the ones attackers try to hide from. Building both sides taught me how each one works and where each one fails.</p>
+<p>Most of the work was not writing features. It was reading crash dumps and photos of crash screens, finding the one assumption that was wrong, and building the tools that made the next failure easier to read. The same techniques defenders use for memory forensics and malware analysis, such as reading memory from outside the OS and checking a system for signs of tampering, are the ones attackers try to hide from. Working on both sides taught me how each one works and where each one fails.</p>
 </div>
 </article>
 </div>

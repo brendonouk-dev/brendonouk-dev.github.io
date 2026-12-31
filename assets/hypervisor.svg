@@ -14,7 +14,7 @@
     <text x="250" y="244" text-anchor="middle" fill="#dcdcdf" font-size="12">VM-exit handlers · own page-table walk · every core</text>
 
     <rect x="40" y="284" width="420" height="64" fill="#0e0e10" stroke="#36363c"/>
-    <text x="250" y="312" text-anchor="middle" font-weight="600">CPU with Intel VT-x</text>
+    <text x="250" y="312" text-anchor="middle" font-weight="600">CPU with AMD-V</text>
     <text x="250" y="332" text-anchor="middle" fill="#a6a6ae" font-size="12">loaded at boot, before Windows</text>
 
     <rect x="520" y="76" width="200" height="64" fill="#0e0e10" stroke="#36363c"/>

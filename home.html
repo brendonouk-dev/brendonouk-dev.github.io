@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brendon Ouk · security engineer, reverse engineer</title>
 <meta name="description" content="Self-taught security engineer and reverse engineer, and nursing student. Hypervisors, reverse engineering and secure web engineering.">
-<link rel="stylesheet" href="style.css?v=11bd7eb9">
+<link rel="stylesheet" href="style.css?v=b6bf4201">
 </head>
 <body>
 <div class="grid-bg"></div><div class="sweep"></div>
@@ -25,7 +25,7 @@
     <p class="where">Long Beach, CA · <span id="clock">PT</span></p>
   </div>
   <div class="bio">
-    <p>Self-taught security engineer and reverse engineer in Long Beach, CA. My main project is a <b>type-1 hypervisor</b>: software that starts before Windows does, takes control of the CPU's virtualization hardware (Intel VT-x), and then runs all of Windows on top of it as a guest. From that layer, beneath the operating system, it can read any program's memory without putting a single line of code inside it.</p>
+    <p>Self-taught security engineer and reverse engineer in Long Beach, CA. My main project is a <b>type-1 hypervisor</b>: software that starts before Windows does, takes control of the CPU's virtualization hardware (AMD-V), and then runs all of Windows on top of it as a guest. From that layer, beneath the operating system, it can read any program's memory without putting a single line of code inside it.</p>
     <p>Building it meant writing the parts an operating system normally keeps hidden: handlers for every event the CPU hands back to the hypervisor, my own walk of the processor's page tables to translate memory addresses, and start-up code that brings every CPU core under its control. I audit it against the ways anti-tamper software tries to detect a hypervisor. On top of it sit a sandboxed scripting engine and a tool server that lets AI assistants use it.</p>
     <p>I also reverse-engineer compiled software in IDA Pro with no source code, and run my own hardened Linux servers with about 25 services. Outside of code, I am a Certified Nursing Assistant in the Registered Nursing program at Long Beach City College.</p>
   </div>
@@ -39,7 +39,7 @@
   <div class="tile"><span class="cat">language</span><span class="ico"><img src="assets/logos/cplusplus.svg" alt=""></span><h3>C++</h3></div>
   <div class="tile"><span class="cat">language</span><span class="ico"><img src="assets/logos/python.svg" alt=""></span><h3>Python</h3></div>
   <div class="tile"><span class="cat">language</span><span class="ico"><img src="assets/logos/javascript.svg" alt=""></span><h3>JavaScript</h3></div>
-  <div class="tile wide"><span class="cat">hardware</span><span class="ico"><img src="assets/icons/vtx.svg" alt=""></span><div><h3>Intel VT-x</h3><p>The CPU virtualization my hypervisor is built on: VM exits, page-table walks, every core.</p></div></div>
+  <div class="tile wide"><span class="cat">hardware</span><span class="ico"><img src="assets/icons/vtx.svg" alt=""></span><div><h3>AMD-V</h3><p>The CPU virtualization my hypervisor is built on: VM exits, page-table walks, every core.</p></div></div>
   <div class="tile"><span class="cat">scripting</span><span class="ico"><img src="assets/icons/angelscript.svg" alt=""></span><h3>AngelScript</h3></div>
   <div class="tile"><span class="cat">machine code</span><span class="ico"><img src="assets/icons/asm.svg" alt=""></span><h3>x64 assembly</h3></div>
   <div class="tile"><span class="cat">runtime</span><span class="ico"><img src="assets/logos/nodedotjs.svg" alt=""></span><h3>Node.js</h3></div>
@@ -60,7 +60,7 @@
 <section>
 <div class="head-row"><p class="label">featured</p><a class="btn-all" href="projects.html">All projects <span aria-hidden="true">→</span></a></div>
 <div class="grid featured">
-  <div class="card"><img class="thumb" src="assets/hypervisor.svg" alt="Diagram: hypervisor below Windows reading guest memory" loading="lazy"><span class="no">01 / 2026 / <em>writeup</em></span><h3>Type-1 hypervisor</h3><p>Runs underneath Windows and reads a live machine's memory from a layer the OS can't see, with a sandboxed script engine and an AI tool server on top.</p><div class="tags"><span>rust</span><span>c++</span><span>intel vt-x</span><span>angelscript</span></div><a class="go" href="writeups/hypervisor.html">case study →</a></div>
+  <div class="card"><img class="thumb" src="assets/hypervisor.svg" alt="Diagram: hypervisor below Windows reading guest memory" loading="lazy"><span class="no">01 / 2026 / <em>writeup</em></span><h3>Type-1 hypervisor</h3><p>Runs underneath Windows and reads a live machine's memory from a layer the OS can't see, with a sandboxed script engine and an AI tool server on top.</p><div class="tags"><span>rust</span><span>c++</span><span>amd-v</span><span>angelscript</span></div><a class="go" href="writeups/hypervisor.html">case study →</a></div>
   <div class="card"><img class="thumb" src="assets/integrity.svg" alt="Diagram: protected record, checksum and the four-step safe change" loading="lazy"><span class="no">02 / 2026 / <em>writeup</em></span><h3>Integrity-check RE</h3><p>Worked out a commercial application's XOR checksum and tamper flag with no source code, then changed protected values without tripping either.</p><div class="tags"><span>ida pro</span><span>x64 asm</span><span>re</span></div><a class="go" href="writeups/integrity-checks.html">case study →</a></div>
   <div class="card"><img class="thumb" src="assets/hardening.svg" alt="Diagram: Caddy in front of local-only services" loading="lazy"><span class="no">03 / 2026 / <em>writeup</em></span><h3>Hardened platform</h3><p>Accounts, payments, an admin dashboard and a desktop app I run alone: scrypt, TOTP, rate limits, signed webhooks and signed downloads.</p><div class="tags"><span>python</span><span>linux</span><span>caddy</span></div><a class="go" href="writeups/web-hardening.html">case study →</a></div>
 </div>

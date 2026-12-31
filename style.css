@@ -396,3 +396,8 @@ html, .tm-panel, .prose pre, .toc { scrollbar-width: thin; scrollbar-color: #3a3
   .hero h1 { font-size: clamp(40px, 13vw, 64px); }
   .top-in, .ticker-in, .foot, main { padding-left: 16px; padding-right: 16px; }
 }
+.prose .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
+.prose .facts > div { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--panel); }
+.prose .facts b { display: block; color: #ececee; font-size: 15px; }
+.prose .facts span { display: block; color: #9a9aa2; font-size: 12.5px; margin-top: 4px; }
+@media (max-width: 560px) { .prose .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
