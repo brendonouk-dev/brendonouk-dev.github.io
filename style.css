@@ -378,3 +378,21 @@ html, .tm-panel, .prose pre, .toc { scrollbar-width: thin; scrollbar-color: #3a3
 ::-webkit-scrollbar-thumb:hover { background: #4a4a50; border: 3px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-corner { background: transparent; }
 .tm-panel::-webkit-scrollbar-track { margin: 12px 0; }
+
+/* phones and small tablets: last in the file so the overrides above cannot undo it */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr !important; gap: 28px; }
+  .post { grid-template-columns: 1fr !important; gap: 24px; }
+  .shots, .tm-pics { grid-template-columns: 1fr !important; }
+  .grid, .grid.featured { grid-template-columns: 1fr !important; }
+  img, svg, video, pre, table { max-width: 100%; }
+  pre { overflow-x: auto; }
+  .post > *, .hero > *, article { min-width: 0; }
+  .prose, .prose p, .prose li, .bio, h1, .crumb { overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) {
+  .top-in { flex-wrap: wrap; row-gap: 10px; }
+  .nav { flex-wrap: wrap; gap: 14px; }
+  .hero h1 { font-size: clamp(40px, 13vw, 64px); }
+  .top-in, .ticker-in, .foot, main { padding-left: 16px; padding-right: 16px; }
+}
