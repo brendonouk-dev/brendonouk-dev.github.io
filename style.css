@@ -415,3 +415,10 @@ html, .tm-panel, .prose pre, .toc { scrollbar-width: thin; scrollbar-color: #3a3
 .card .go.none { background: none; border-color: transparent; padding-left: 0; color: #6a6a70; pointer-events: none; }
 .prow { grid-template-columns: 1fr auto; }
 @media (max-width: 900px) { .back-home { padding: 6px 10px; } .prow { grid-template-columns: 1fr; } }
+.back-home, .btn-all, .card .go, .tm-where a {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content; line-height: 1;
+  font: 700 11.5px/1 Tahoma, Verdana, "Segoe UI", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  color: #dcdcdf; background: #19191b; border: 1px solid #28282b; border-radius: 3px; padding: 8px 12px;
+}
+.tm-where a:hover { border-color: #c9cdd6; color: #ffffff; text-decoration: none; }
+.back-home span, .btn-all span, .card .go span, .tm-where a span { letter-spacing: 0; }
