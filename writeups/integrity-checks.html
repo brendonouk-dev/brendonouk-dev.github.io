@@ -6,7 +6,7 @@
 <title>Reverse-engineering an integrity check · Brendon Ouk</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css?v=b6bf4201">
+<link rel="stylesheet" href="../style.css?v=d96c4d55">
 </head>
 <body>
 <div class="grid-bg"></div><div class="sweep"></div>
@@ -24,10 +24,7 @@
 <a href="#why-this-matters-for-defence">Why this matters for defence</a>
 </aside>
 <article>
-<p class="crumb"><a href="../home.html">~</a> / <a href="../writeups.html">writeups</a> / reverse-engineering an integrity check</p>
-<p class="label">writeup</p>
 <h1>Reverse-engineering an integrity check</h1>
-<div class="meta"><span>2026</span><span>/</span><span>2 min read</span></div>
 <div class="tags"><span>ida pro</span><span>x64 asm</span><span>reverse engineering</span></div>
 <div class="prose">
 <p class="lead">A commercial application protected some of its in-memory settings with a checksum and a tamper flag. With no source code, I worked out how the protection worked, then made changes that kept it valid, with no crashes or integrity failures in testing.</p>
