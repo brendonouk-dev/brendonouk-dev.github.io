@@ -118,7 +118,7 @@
 
   var LOGOS = [
     [["cplusplus", "C++"], ["python", "Python"], ["ASM", "x64 asm"], ["linux", "Linux"], ["sqlite", "SQLite"], ["IDA", "IDA Pro"], ["git", "Git"]],
-    [["rust", "Rust"], ["AS", "AngelScript"], ["javascript", "JavaScript"], ["VT-x", "Intel"], ["dotnet", "C#"], ["caddy", "Caddy"], ["HLSL", "Shaders"]],
+    [["rust", "Rust"], ["AS", "AngelScript"], ["javascript", "JavaScript"], ["AMD-V", "AMD"], ["dotnet", "C#"], ["caddy", "Caddy"], ["HLSL", "Shaders"]],
     [["c", "C"], ["nodedotjs", "Node.js"], ["PS", "PowerShell"], ["ubuntu", "Ubuntu"], ["GHIDRA", "Reverse eng"], ["github", "GitHub"], ["MCP", "Protocol"]]
   ];
   function tile(t) {
